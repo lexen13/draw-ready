@@ -1931,10 +1931,12 @@ function parseYmd(s){const [y,m,d]=s.split("-").map(Number);return new Date(y,m-
 function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
 function fmtDate(d,o){return d.toLocaleDateString("en-US",o||{weekday:"short",month:"short",day:"numeric"})}
 function at(d,h){const x=new Date(d);x.setHours(h,0,0,0);return x}
+const FIXED_OFF=["2026-11-27"]; // no class on Black Friday
+const FINAL_DAY="2026-12-04"; // Exam 6 + Final
 function fridays(){ // every Friday from start until 8 classes are scheduled
   if(!S.start)return [];
   const out=[];let d=parseYmd(S.start),n=0,g=0;
-  while(n<8&&g<30){const off=S.skip.includes(ymd(d));out.push({d,off,day:off?null:++n});d=addDays(d,7);g++}
+  while(n<8&&g<30){const off=S.skip.includes(ymd(d))||FIXED_OFF.includes(ymd(d));out.push({d,off,day:off?null:++n});d=addDays(d,7);g++}
   return out;
 }
 function classDates(){return fridays().filter(f=>!f.off).map(f=>f.d)}
@@ -2036,7 +2038,8 @@ function renderToday(){
   const now=new Date(),nc=nextClass(now),d=studyDay(),done=doneCount(now);
   const due=dueCount(),nw=newCards(d).length,miss=openMisses().length,best=S.best[d];
   const cd=nc?countdown(now,nc.d):null;
-  const pill=!S.start?"Set the first class date below":done===0?"Course starts "+fmtDate(classDates()[0]):done>=8?"Course complete · NHA exam prep":`Exam ${done} prep · Day ${done} material`;
+  const finalSoon=ymd(now)<=FINAL_DAY&&done>=6;
+  const pill=finalSoon?"Exam 6 + Final · Days 1–6":!S.start?"Set the first class date below":done===0?"Course starts "+fmtDate(classDates()[0]):done>=8?"Course complete · NHA exam prep":`Exam ${done} prep · Day ${done} material`;
   const strip=DAYS.map(x=>{const b=S.best[x.n];const cls=b==null?"":(b>=75?"pass":"fail");return `<div class="cell ${cls} ${x.n===d?"now":""}"><b>${x.n}</b>${b==null?"—":b+"%"}</div>`}).join("");
   const pb=S.procBest||{},phasesDone=PHASES.filter((p,i)=>pb[i]&&pb[i].err===0).length;
   $("#app").innerHTML=`
@@ -2048,6 +2051,9 @@ function renderToday(){
     <span class="weekpill">${esc(pill)}</span>
   </section>
 
+  ${finalSoon?`<section class="card"><p class="eyebrow">${ymd(now)===FINAL_DAY?"Today":"Fri, Dec 4"} · Exam 6 + Final</p><h2>Your final covers Days 1–6</h2>
+    <p class="muted small" style="margin-top:6px">Take the Day 6 quiz for Exam 6, then a full-length mock final from everything so far. Finish with Fix my misses, and read “When your sources disagree” in the Exam tab.</p>
+    <div class="btns" style="margin-top:12px"><button class="btn primary" id="fMock">Mock final · 100 q</button><button class="btn" id="fDay6">Day 6 quiz</button><button class="btn" id="fMiss">Fix my misses</button><button class="btn" id="fDiff">Sources disagree</button></div></section>`:""}
   <section class="card">
     <div class="spread"><div class="grow"><p class="eyebrow">This week · pass at 75%</p><h2>Day ${d}: ${esc(DAYS[d-1].title)}</h2></div>
     <span class="pill ${best==null?"":best>=75?"ok":"bad"}">${best==null?"Not taken":"Best "+best+"%"}</span></div>
@@ -2098,6 +2104,7 @@ function renderToday(){
     <p class="muted small" style="margin-top:10px">Draw Ready ${typeof DR_VERSION!=="undefined"?DR_VERSION:""}</p>
     <div id="confirmBox"></div>
   </section>`;
+  if($("#fMock")){$("#fMock").onclick=()=>startQuiz("exam",100);$("#fDay6").onclick=()=>go("days",{day:6,pane:"quiz"});$("#fMiss").onclick=()=>{openMisses().length?startQuiz("misses"):toast("No misses to fix right now")};$("#fDiff").onclick=()=>{go("exam");setTimeout(()=>{const e=$("#diffs");if(e){e.open=true;e.scrollIntoView({behavior:"smooth"})}},50)}}
   $("#setStart").onchange=e=>{const v=e.target.value;if(!v){S.start="";save();render();return}S.start=v;S.skip=S.skip.filter(x=>x>=v);save();toast(parseYmd(v).getDay()===5?"Class dates set":"Saved. That date isn’t a Friday");render()};
   $$("[data-skip]").forEach(b=>b.onclick=()=>{const k=b.dataset.skip;S.skip=S.skip.includes(k)?S.skip.filter(x=>x!==k):S.skip.concat(k);save();render()});
   $("#tNotes").onclick=()=>go("days",{day:d,pane:"notes"});
@@ -2463,10 +2470,11 @@ function renderExamHome(){
   $("#app").innerHTML=`
    <section class="card"><p class="eyebrow">NHA CPT format</p><h2>Practice under exam conditions</h2>
    <p class="muted small" style="margin-top:6px">The real NHA exam: 120 questions in 2 hours, passing at a scaled 390 of 500. Here you get the same pace (about 72 seconds a question) and no answers until the end.</p></section>
-   <p class="muted small">${pool} questions from what you’ve been assigned so far.</p>
+   <p class="muted small">${pool} questions from what you’ve been assigned so far (Days 1–${OPEN_THROUGH} and your handout). The 100-question set works as a mock final.</p>
    <div class="stack" style="gap:10px;padding:0">
     ${[[25,"Quick set","30 min"],[50,"Half exam","1 hr"],[100,"Full length","2 hr"]].map(([n,l,t])=>`<button class="action" data-n="${n}"><span class="wnum num" style="width:46px">${n}</span><div class="grow"><h3>${l}</h3><p class="muted small">${Math.min(n,pool)} questions · ${t}</p></div>${chev}</button>`).join("")}
    </div>
+   <details class="card" id="diffs"><summary><b>When your sources disagree</b> <span class="muted small">· ${22} spots</span></summary><p class="muted small" style="margin-top:8px">If a question names a source (“per your slides”, “per your textbook”), answer with that one. If it doesn’t, go with your slides; your instructor writes the exam from them.</p><div class="tubetable"><div class="trow"><div class="grow"><b>Handwashing</b><p class="muted small">Slides: lather at least 15 seconds. CDC: 20 seconds.</p></div></div><div class="trow"><div class="grow"><b>Heart rate</b><p class="muted small">Slides: 60–80 beats/min. Most references: 60–100.</p></div></div><div class="trow"><div class="grow"><b>Adult CPR depth</b><p class="muted small">Slides: 1.5–2 in. American Heart Association: at least 2 in.</p></div></div><div class="trow"><div class="grow"><b>HbA1c</b><p class="muted small">Class handout and textbook: 4–6 weeks. NHA and national references: about 2–3 months.</p></div></div><div class="trow"><div class="grow"><b>Tube inversions</b><p class="muted small">Slides: 8–10 for every tube. Textbook appendix: light blue 3–4, serum 5–6.</p></div></div><div class="trow"><div class="grow"><b>Capillary sticks</b><p class="muted small">Slides: preferred under 1 year, heel up to 1 year. Textbook: under 2 years, heel under 6 months.</p></div></div><div class="trow"><div class="grow"><b>Fingerstick microtube</b><p class="muted small">Slides: invert 10 times. Textbook: lavender microtubes need at least 20 mixes.</p></div></div><div class="trow"><div class="grow"><b>Fasting glucose</b><p class="muted small">Day 3 slides: 70–110. POCT handout: 77–99.</p></div></div><div class="trow"><div class="grow"><b>Total cholesterol</b><p class="muted small">Day 3 slides: 140–200. POCT handout: under 200.</p></div></div><div class="trow"><div class="grow"><b>Newborn spots drying</b><p class="muted small">Slides: at least 4 hours. Textbook appendix: about 3 hours.</p></div></div><div class="trow"><div class="grow"><b>Iodine allergy (cultures)</b><p class="muted small">Slides: chlorhexidine. Textbook: 4 alcohol cleanings.</p></div></div><div class="trow"><div class="grow"><b>Semen transport</b><p class="muted small">Slides: warm, 36–38 °C, never refrigerate. Textbook: room temperature.</p></div></div><div class="trow"><div class="grow"><b>Urine culture tube</b><p class="muted small">Slides: room temperature up to 72 hours. Handout: gray C&S tube 48 hours.</p></div></div><div class="trow"><div class="grow"><b>Culture skin prep</b><p class="muted small">Slides: back and forth, 1 minute each. Textbook: concentric circles for alcohol/iodine.</p></div></div><div class="trow"><div class="grow"><b>Re-touching the site</b><p class="muted small">Slides: never re-palpate after cleaning. Textbook: depends on the facility.</p></div></div><div class="trow"><div class="grow"><b>Urine pH</b><p class="muted small">Slides: 5.5–8.0. Most references: 4.5–8.0.</p></div></div><div class="trow"><div class="grow"><b>Hemolysis</b><p class="muted small">Slides: a phlebotomist collection error. Textbook: sometimes the patient’s condition.</p></div></div><div class="trow"><div class="grow"><b>Fridge temperature</b><p class="muted small">2–8 °C is 35.6–46.4 °F (the slide’s °F numbers are a typo).</p></div></div><div class="trow"><div class="grow"><b>Serum separation</b><p class="muted small">Slides: within 2 hours after spinning. CLSI: within 2 hours of collection.</p></div></div><div class="trow"><div class="grow"><b>Coag testing</b><p class="muted small">Slides: within 1 hour (PT up to 24 h). CLSI allows PTT up to 4 hours.</p></div></div><div class="trow"><div class="grow"><b>Automated carrier</b><p class="muted small">Slides: a courier with a vehicle. Elsewhere it usually means a robotic track system.</p></div></div><div class="trow"><div class="grow"><b>Arterial sticks</b><p class="muted small">CPT I phlebotomists don’t do them; in California a CPT II can.</p></div></div></div></details>
    ${ex.length?`<section class="card"><p class="eyebrow">Past mock exams</p>${ex.map(x=>`<div class="spread num" style="padding:6px 0;border-top:1px solid var(--line)"><span>${fmtDate(new Date(x.t),{month:"short",day:"numeric"})} · ${x.n} q</span><span class="pill ${x.pct>=75?"ok":"bad"}">${x.pct}%</span></div>`).join("")}</section>`:""}`;
   $$("[data-n]").forEach(b=>b.onclick=()=>startQuiz("exam",+b.dataset.n));
 }

@@ -256,6 +256,23 @@ select{background:var(--surface);border:1px solid var(--line-strong);border-radi
 @keyframes fcin{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.fcard{animation:none}}
 
+
+/* NHA practice exam */
+.nhalist{margin:10px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.nhacard{flex-direction:row!important;align-items:center!important;border-color:var(--accent)!important;background:var(--accent-soft)!important}
+.nhatop{position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0}
+.nhatop .timer{font-size:16px}.timer.low{color:var(--bad)}
+.flagbtn{border-style:dashed}.flagbtn.on{background:color-mix(in srgb,var(--warn) 18%,var(--surface));border:1.5px solid var(--warn);border-style:solid;font-weight:700}
+.nhagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.nhagrid button{height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);font:600 14px var(--f-mono);color:var(--ink);position:relative}
+.nhagrid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.nhagrid button.fl::after{content:"";position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:var(--warn)}
+.key{display:inline-block;width:12px;height:12px;border-radius:3px;border:1.5px solid var(--line);background:var(--surface);vertical-align:-2px;margin:0 4px 0 10px}
+.key:first-child{margin-left:0}.key.ans{background:var(--accent-soft);border-color:var(--accent)}.key.fl{background:var(--warn);border-color:var(--warn);border-radius:50%}
+.pill.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--ink);border-color:transparent}
+.card.review.miss{border-left:4px solid var(--bad)}
+.ok-t{color:var(--ok);font-weight:600}.bad-t{color:var(--bad);font-weight:600}
+.hero.nharesult.pass{background:var(--ok)}
 </style>
 </head><body>
 <div class="wrap">
@@ -1911,6 +1928,74 @@ TESTS.forEach(x=>CARDS.push([0,x.t,`${x.tube} · ${x.spec} · ${x.note}`]));
 [6,"Legal examples","Wrong patient → negligence · drew a refusal → assault & battery · lost track → chain of custody"],
 [6,"Infection vocab","Varicella = chickenpox · rubella = German measles · scabies = mites · lymphadenopathy = swollen nodes"]
 ].forEach(c=>CARDS.push(c));
+/* ---------- National (NHA CPT) items: day 9, appended to keep ids stable ---------- */
+[
+[9,"S","On the national exam, how long should you lather when washing your hands?",["At least 20 seconds","At least 5 seconds","At least 2 minutes","Until the water runs warm"],"CDC standard. Your class slides said 15 seconds."],
+[9,"S","Which situation requires soap-and-water handwashing instead of alcohol hand rub?",["After caring for a patient with C. diff","Before entering a room","After removing clean gloves","Between two routine draws"],"Alcohol doesn’t kill C. diff spores."],
+[9,"S","A patient on airborne precautions (TB, measles, chickenpox) requires you to wear a:",["Fit-tested N95 respirator","Surgical mask","Gown only","Face shield only"],"Airborne isolation also uses a negative-pressure room."],
+[9,"S","A patient with influenza is on droplet precautions. You wear:",["A surgical mask within about 6 feet","An N95 only in the hallway","No mask","Sterile gloves only"],""],
+[9,"S","MRSA in a wound calls for which precautions?",["Contact: gown and gloves","Airborne: N95","Droplet: mask only","None beyond standard"],""],
+[9,"S","You get a needlestick from a used needle. Your FIRST step is to:",["Wash the site with soap and water","Finish the draw","Squeeze the site hard and apply bleach","Wait until your shift ends to report it"],"Then report it right away and get a post-exposure evaluation."],
+[9,"S","After an exposure incident, the employer must provide:",["A confidential medical evaluation and follow-up at no cost","A written warning","A transfer to another department","Nothing if you were wearing gloves"],"OSHA Bloodborne Pathogens Standard."],
+[9,"S","A sharps container should be replaced when it is:",["About three-fourths full or at the fill line","Overflowing","Completely full","Emptied into the trash"],""],
+[9,"S","Which is a HIPAA violation?",["Discussing a patient’s results in the elevator","Confirming ID with name and DOB","Logging off the computer","Sharing results with the ordering provider"],""],
+[9,"S","Under HIPAA, staff should access patient information:",["Only as needed to do their job","Whenever they’re curious","Only on weekends","For friends who ask"],"The “minimum necessary” rule."],
+[9,"S","Which hepatitis vaccine must employers offer employees at risk of exposure?",["Hepatitis B","Hepatitis A","Hepatitis C","Hepatitis D"],"At no cost, within 10 working days of assignment."],
+[9,"S","Quality control on a glucometer should be run:",["Before testing patients, per the manufacturer and with each new lot","Only after a patient complains","Once a year","Never on waived tests"],""],
+[9,"S","Which document lists a chemical’s hazards and first aid?",["Safety Data Sheet (SDS)","Requisition","Chain-of-custody form","Incident log only"],""],
+[9,"S","A patient faints and falls in the drawing area. After caring for the patient, you:",["Complete an incident report","Tell no one","Only tell the patient’s family","Delete the draw from the record"],""],
+[9,"S","The correct order for putting on PPE is:",["Gown, mask, goggles, gloves","Gloves, gown, mask, goggles","Mask, gloves, gown, goggles","Goggles, gloves, mask, gown"],"Gloves last so they cover the gown cuffs."],
+[9,"P","Which two identifiers are acceptable for confirming a patient?",["Full name and date of birth","Room number and bed number","Diagnosis and doctor","First name and room number"],"Never use the room number."],
+[9,"P","An outpatient’s ID doesn’t match the requisition. You:",["Don’t draw until the discrepancy is resolved","Draw and fix it later","Use the requisition’s info","Ask the patient to change their name"],""],
+[9,"P","A 15-year-old comes in alone for a routine draw. You need:",["Consent from a parent or legal guardian","Only the teen’s verbal OK","A coworker’s signature","Nothing; it’s routine"],"Unless the minor is emancipated or state law allows."],
+[9,"P","A patient extends an arm and rolls up a sleeve when you explain the draw. This is:",["Implied consent","Informed consent in writing","Refusal","Assault"],""],
+[9,"P","A patient refuses the draw. You:",["Respect it, notify the nurse or provider, and document","Draw anyway because it was ordered","Ask a family member to hold them","Leave without telling anyone"],""],
+[9,"P","At registration for an outpatient draw, you usually:",["Verify insurance and collect any copayment","Skip insurance information","Draw first and register later","Ask for their Social Security card only"],""],
+[9,"P","A Medicare patient’s test may not be covered. Before the draw, the patient signs a(n):",["Advance Beneficiary Notice (ABN)","Chain-of-custody form","Incident report","Living will"],"So they know they may have to pay."],
+[9,"P","A patient speaks little English. The best choice is to:",["Use a qualified medical interpreter","Speak louder","Have their child interpret","Skip the explanation"],""],
+[9,"P","A fasting patient says they ate breakfast. You:",["Notify the provider before drawing, and document","Draw and say nothing","Mark it fasting anyway","Send the patient home without telling anyone"],""],
+[9,"P","A patient had a left mastectomy. You should:",["Avoid the left arm","Use the left arm only","Use either arm","Tie the tourniquet on the left"],"Lymph nodes removed on that side."],
+[9,"P","Which question checks for a special consideration before the draw?",["“Have you ever fainted during a blood draw?”","“What’s your favorite color?”","“Where did you park?”","“Do you like needles?”"],""],
+[9,"P","The patient is seated for a draw. The chair should have:",["An armrest that locks to prevent falling","Wheels that roll freely","No back","A footrest only"],""],
+[9,"P","Before a 24-hour urine, you instruct the patient to:",["Discard the first morning void, then collect all urine for 24 hours","Collect only the first void","Collect only at night","Freeze each sample"],""],
+[9,"R","On the national exam, the correct needle angle for venipuncture is:",["15–30 degrees","45–60 degrees","90 degrees","5 degrees or less"],""],
+[9,"R","The tourniquet is applied:",["3–4 inches above the site, for no longer than 1 minute","At the wrist","1 inch above the site for 5 minutes","Over the elbow joint"],""],
+[9,"R","Per CLSI, the order of draw for venipuncture is:",["Cultures, light blue, serum, green, lavender, gray","Lavender, light blue, green, serum, gray, cultures","Serum, light blue, lavender, green, gray, cultures","Gray, green, lavender, serum, light blue, cultures"],"Blood cultures, citrate, serum, heparin, EDTA, fluoride."],
+[9,"R","Per tube manufacturers, a light blue citrate tube is inverted:",["3–4 times","8–10 times","15 times","Never"],"Your class slides said 8–10 for every tube."],
+[9,"R","Per tube manufacturers, a gold SST or red plastic serum tube is inverted:",["5 times","1 time","8–10 times","20 times"],""],
+[9,"R","Lavender, green and gray tubes are inverted:",["8–10 times","3–4 times","Once","They shouldn’t be inverted"],""],
+[9,"R","Using a butterfly with a light blue tube as the first tube, you first draw a:",["Discard tube to clear air from the tubing","Second light blue","Lavender","Blood culture"],"So the citrate tube fills to the right ratio."],
+[9,"R","The patient feels a sharp, shooting pain down the arm during the draw. You:",["Remove the needle immediately","Push the needle deeper","Keep drawing to finish","Ask them to make a fist"],"Possible nerve injury."],
+[9,"R","A hematoma starts forming during the draw. You:",["Release the tourniquet, remove the needle and apply pressure","Keep drawing","Probe for the vein","Tighten the tourniquet"],""],
+[9,"R","Blood flow stops suddenly. You might:",["Gently adjust the needle or try a new tube","Probe side to side","Pull the needle out and stab again","Shake the tube"],"The vein may have collapsed or the bevel is against the wall."],
+[9,"R","After withdrawing the needle, you:",["Activate the safety device and discard it in the sharps container","Recap it with two hands","Set it on the tray","Bend it"],""],
+[9,"R","When are tubes labeled?",["Right after the draw, at the bedside, in front of the patient","Before the draw","Back at the lab","At the end of your shift"],""],
+[9,"R","For an adult capillary puncture, the lancet should go:",["On the fleshy, off-center side of the middle or ring finger","In the center of the thumb","On the pinky’s tip","On the index finger’s tip"],""],
+[9,"R","For an infant heel stick, the puncture must be no deeper than:",["2.0 mm","5.0 mm","10 mm","3.5 mm"],""],
+[9,"R","Which vein is the first choice for venipuncture?",["Median cubital","Basilic","Femoral","Hand vein"],"The basilic is last choice: it’s near the brachial artery and a nerve."],
+[9,"X","For a 2-hour oral glucose tolerance test, the patient:",["Has a fasting draw, drinks the glucose within 5 minutes, then has timed draws","Eats a big meal first","Drinks glucose with no fasting draw","Can leave between draws to eat"],""],
+[9,"X","During a GTT, the patient vomits. You:",["Notify the provider; the test may need to stop","Keep going","Give more glucose","Ignore it"],""],
+[9,"X","During a GTT, the patient may:",["Drink water but not eat or smoke","Eat a snack","Smoke","Leave the building"],""],
+[9,"X","On the national exam, hemoglobin A1C reflects average blood glucose over about:",["2–3 months","4–6 weeks","24 hours","1 year"],"Your class handout said 4–6 weeks."],
+[9,"X","Blood alcohol for legal purposes is collected after cleaning with:",["A non-alcohol antiseptic","70% isopropyl alcohol","Hand sanitizer","Nothing"],""],
+[9,"X","At a urine drug screen collection site, the toilet water should be:",["Tinted with bluing dye, with other water sources secured","Clear","Removed","Hot"],"Prevents dilution."],
+[9,"X","Before running a point-of-care test, you:",["Check that controls passed and supplies aren’t expired","Skip patient ID","Use expired strips if close","Run it on the patient’s family"],""],
+[9,"X","Drawing many tubes from a newborn can cause:",["Iatrogenic anemia","Polycythemia","Hemochromatosis","Lipemia"],"Draw only the minimum volume needed."],
+[9,"X","For blood cultures, you clean the site with:",["Chlorhexidine (or as policy states) and let it dry fully","Alcohol only, blotted dry","Soap only","Nothing if gloves are on"],""],
+[9,"X","With a butterfly, which culture bottle is filled first?",["Aerobic","Anaerobic","Either","Neither; use a syringe"],"Air in the tubing goes into the aerobic bottle."],
+[9,"X","A blood donor must generally be at least:",["17 years old (16 with parental consent in some states)","21 years old","13 years old","25 years old"],""],
+[9,"X","A peak and trough are drawn to:",["Monitor therapeutic drug levels","Diagnose infection","Check blood type","Measure cholesterol"],""],
+[9,"H","A critical value is reported:",["Immediately to the provider or nurse, with read-back, and documented","At the end of the shift","By email the next day","Only to the patient"],""],
+[9,"H","In the lab information system (LIS), each specimen gets a unique:",["Accession number","Room number","Copay code","Tube color"],""],
+[9,"H","Which must be entered into the LIS for every specimen?",["Collection date and time","The patient’s religion","Your break time","The weather"],""],
+[9,"H","A specimen is rejected as hemolyzed. You:",["Notify the nurse or patient, explain, and arrange a recollection","Send the same tube again","Relabel it","Ignore it"],""],
+[9,"H","Before centrifuging, a serum tube should clot for:",["About 30 minutes","2 minutes","3 hours","It doesn’t need to clot"],""],
+[9,"H","Never open a centrifuge lid until:",["It comes to a complete stop","It slows down","It beeps once","You hear the tubes settle"],""],
+[9,"H","Which specimen must be protected from light?",["Bilirubin","Potassium","CBC","PT"],""],
+[9,"H","Which specimen must be chilled in an ice slurry?",["Ammonia","Cold agglutinins","Bilirubin","CBC"],""],
+[9,"H","A urine specimen can’t be tested within about 2 hours. You:",["Refrigerate it","Leave it in a warm room","Freeze it","Shake it"],""],
+[9,"H","An aliquot tube must be:",["Labeled with the same patient information as the original","Left unlabeled","Labeled with only the test","Labeled after testing"],""]
+].forEach(q=>Q.push(q));
 
 /* =========================================================
    STATE & STORAGE
@@ -1940,13 +2025,14 @@ function fridays(){ // every Friday from start until 8 classes are scheduled
   return out;
 }
 function classDates(){return fridays().filter(f=>!f.off).map(f=>f.d)}
-function doneCount(now){const cd=classDates();return cd.filter(d=>at(d,16)<=now).length}
-const isOpenDay=d=>d===0||(d>=1&&d<=8&&!DAYS[d-1].locked);
+function doneCount(now){const cd=classDates().filter(d=>ymd(d)<=FINAL_DAY);return cd.filter(d=>at(d,16)<=now).length}
+const courseDone=now=>now>=at(parseYmd(FINAL_DAY),16);
+const isOpenDay=d=>d===0||d===9||(d>=1&&d<=8&&!DAYS[d-1].locked);
 const qOk=i=>Q[i]&&isOpenDay(Q[i][0]);
 const cOk=i=>CARDS[i]&&isOpenDay(CARDS[i][0]);
-const openMisses=()=>Object.keys(S.misses).map(Number).filter(qOk);
+const openMisses=()=>Object.keys(S.misses).map(Number).filter(i=>qOk(i)||nhaOk(i));
 function studyDay(){const n=doneCount(new Date());return Math.min(OPEN_THROUGH,Math.max(1,n))}
-function nextClass(now){const cd=classDates();for(let i=0;i<cd.length;i++){if(at(cd[i],16)>now)return {d:cd[i],day:i+1}}return null}
+function nextClass(now){const cd=classDates();for(let i=0;i<cd.length;i++){if(ymd(cd[i])>FINAL_DAY)return null;if(at(cd[i],16)>now)return {d:cd[i],day:i+1}}return null}
 function countdown(now,d){
   const s=at(d,10),e=at(d,16);
   if(now>=s&&now<e) return {big:"In class now",sub:"until 4:00 PM"};
@@ -1988,7 +2074,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,2200)}
 const tube=cap=>`<span class="tube" aria-hidden="true"><i style="background:${cap}"></i></span>`;
-const dayName=d=>d===0?"Handout":"Day "+d;
+const dayName=d=>d===0?"Handout":d===9?"National":"Day "+d;
 const dayInfo=d=>d===0?{title:"Important Tests to Remember",tag:"Tests",src:"Day 1 handout",confirmed:true}:DAYS[d-1];
 const ICON={
  today:'<svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg>',
@@ -2004,7 +2090,7 @@ const MNEMO=`<span class="mnemo"><u>B</u>abies <u>L</u>ove <u>S</u>nuggles, <u>G
 let V={tab:"today",sub:null};
 let quiz=null,deck=null,drill=null,proc=null,lis=null,examTimer=null;
 
-function go(tab,sub){stopListen();clearInterval(examTimer);drill=null;proc=null;V={tab,sub:sub||null};render();window.scrollTo(0,0)}
+function go(tab,sub){stopListen();clearInterval(examTimer);clearInterval(nhaTimer);drill=null;proc=null;V={tab,sub:sub||null};render();window.scrollTo(0,0)}
 function header(title,back){
   $("#top").innerHTML=back
    ?`<button class="back" id="backBtn" aria-label="Back">${backIco}</button><h1>${esc(title)}</h1>`
@@ -2026,6 +2112,10 @@ function render(){
   if(T==="today")return renderToday();
   if(T==="days")return sub&&sub.day!=null?renderDay(sub.day,sub.pane||"notes"):renderDays();
   if(T==="drills")return renderDrills();
+  if(T==="exam"&&sub==="nhaIntro")return renderNhaIntro();
+  if(T==="exam"&&sub==="nha")return renderNha();
+  if(T==="exam"&&sub==="nhaReview")return renderNhaReview();
+  if(T==="exam"&&sub==="nhaResult")return renderNhaResult();
   if(T==="exam")return renderExamHome();
   if(T==="listen")return renderListen();
 }
@@ -2039,18 +2129,21 @@ function renderToday(){
   const due=dueCount(),nw=newCards(d).length,miss=openMisses().length,best=S.best[d];
   const cd=nc?countdown(now,nc.d):null;
   const finalSoon=ymd(now)<=FINAL_DAY&&done>=6;
-  const pill=finalSoon?"Exam 6 + Final · Days 1–6":!S.start?"Set the first class date below":done===0?"Course starts "+fmtDate(classDates()[0]):done>=8?"Course complete · NHA exam prep":`Exam ${done} prep · Day ${done} material`;
+  const pill=finalSoon?"Exam 6 + Final · Days 1–6":!S.start?"Set the first class date below":done===0?"Course starts "+fmtDate(classDates()[0]):courseDone(now)?"Course complete · NHA exam prep":`Exam ${done} prep · Day ${done} material`;
   const strip=DAYS.map(x=>{const b=S.best[x.n];const cls=b==null?"":(b>=75?"pass":"fail");return `<div class="cell ${cls} ${x.n===d?"now":""}"><b>${x.n}</b>${b==null?"—":b+"%"}</div>`}).join("");
   const pb=S.procBest||{},phasesDone=PHASES.filter((p,i)=>pb[i]&&pb[i].err===0).length;
   $("#app").innerHTML=`
   <section class="card hero" aria-label="Next class">
     <div class="rack" aria-hidden="true">${tube("#5FB4E8")}${tube("#E2A81E")}${tube("#9B5BC9")}</div>
-    <p class="eyebrow">${nc?"Next class · Day "+nc.day+" · "+fmtDate(nc.d):"All 8 classes done"}</p>
-    <div class="count num">${cd?esc(cd.big):"Graduated"}</div>
+    <p class="eyebrow">${nc?"Next class · Day "+nc.day+" · "+fmtDate(nc.d):"Course complete"}</p>
+    <div class="count num">${cd?esc(cd.big):"NHA CPT next"}</div>
     <p class="where">${cd?esc(cd.sub)+"<br>":""}Oceano Learning Center · Room 34 · Fri 10–4</p>
     <span class="weekpill">${esc(pill)}</span>
   </section>
 
+  ${courseDone(now)?`<section class="card"><p class="eyebrow">Next · national certification</p><h2>NHA CPT exam prep</h2>
+    <p class="muted small" style="margin-top:6px">Take a full practice exam built like the real one (120 questions, 2 hours, pass at 390), then fix what you missed. Aim to pass two in a row before you test.</p>
+    <div class="btns" style="margin-top:12px"><button class="btn primary" id="nNha">${S.nha?"Resume practice exam":"Practice exam"}</button><button class="btn" id="nMiss">Fix my misses</button></div></section>`:""}
   ${finalSoon?`<section class="card"><p class="eyebrow">${ymd(now)===FINAL_DAY?"Today":"Fri, Dec 4"} · Exam 6 + Final</p><h2>Your final covers Days 1–6</h2>
     <p class="muted small" style="margin-top:6px">Take the Day 6 quiz for Exam 6, then a full-length mock final from everything so far. Finish with Fix my misses, and read “When your sources disagree” in the Exam tab.</p>
     <div class="btns" style="margin-top:12px"><button class="btn primary" id="fMock">Mock final · 100 q</button><button class="btn" id="fDay6">Day 6 quiz</button><button class="btn" id="fMiss">Fix my misses</button><button class="btn" id="fDiff">Sources disagree</button></div></section>`:""}
@@ -2104,6 +2197,7 @@ function renderToday(){
     <p class="muted small" style="margin-top:10px">Draw Ready ${typeof DR_VERSION!=="undefined"?DR_VERSION:""}</p>
     <div id="confirmBox"></div>
   </section>`;
+  if($("#nNha")){$("#nNha").onclick=()=>go("exam",S.nha?"nha":"nhaIntro");$("#nMiss").onclick=()=>{openMisses().length?startQuiz("misses"):toast("No misses to fix right now")}}
   if($("#fMock")){$("#fMock").onclick=()=>startQuiz("exam",100);$("#fDay6").onclick=()=>go("days",{day:6,pane:"quiz"});$("#fMiss").onclick=()=>{openMisses().length?startQuiz("misses"):toast("No misses to fix right now")};$("#fDiff").onclick=()=>{go("exam");setTimeout(()=>{const e=$("#diffs");if(e){e.open=true;e.scrollIntoView({behavior:"smooth"})}},50)}}
   $("#setStart").onchange=e=>{const v=e.target.value;if(!v){S.start="";save();render();return}S.start=v;S.skip=S.skip.filter(x=>x>=v);save();toast(parseYmd(v).getDay()===5?"Class dates set":"Saved. That date isn’t a Friday");render()};
   $$("[data-skip]").forEach(b=>b.onclick=()=>{const k=b.dataset.skip;S.skip=S.skip.includes(k)?S.skip.filter(x=>x!==k):S.skip.concat(k);save();render()});
@@ -2462,21 +2556,144 @@ function startNextQuiz(){
 }
 
 /* =========================================================
+   NHA CPT PRACTICE EXAM (2025 test plan)
+   ========================================================= */
+const NHA_PLAN={S:26,P:20,R:28,X:12,H:14}, NHA_PRETEST=20, NHA_SECS=7200;
+const NHA_LOCAL=/your (slides|handout|textbook|class|instructor|Day)|Per your|in your textbook|AUMT/i;
+const NHA_SKIP=new Set([18,84,111,112,677,680]); // class-only procedures or numbers
+function nhaOk(i){const q=Q[i];return !!q&&q[0]>=0&&q[0]<=9&&!NHA_SKIP.has(i)&&!NHA_LOCAL.test(q[2])}
+const nhaText=t=>t.replace(/^On the national exam, (\w)/,(m,c)=>c.toUpperCase());
+function nhaScaled(p){return Math.round(p>=.7?390+(p-.7)/.3*110:200+p/.7*190)}
+function nhaBuild(){
+  const seen=S.qs||{},pool=Q.map((q,i)=>i).filter(nhaOk);
+  // favor questions she hasn't answered yet, then the rest
+  const pick=(ids,n)=>{const fresh=shuffle(ids.filter(i=>!seen[i])),old=shuffle(ids.filter(i=>seen[i]));return fresh.concat(old).slice(0,n)};
+  let scored=[];
+  Object.entries(NHA_PLAN).forEach(([d,n])=>{scored=scored.concat(pick(pool.filter(i=>Q[i][1]===d),n))});
+  const used=new Set(scored),pre=pick(pool.filter(i=>!used.has(i)),NHA_PRETEST);
+  const items=shuffle(scored.map(i=>({id:i,s:1})).concat(pre.map(i=>({id:i,s:0})))).map(x=>{
+    const q=Q[x.id],o=shuffle([0,1,2,3]);return {id:x.id,s:x.s,o,ans:o.indexOf(0),p:null,f:0}});
+  S.nha={items,i:0,left:NHA_SECS,started:Date.now()};save();
+}
+let nhaTimer=null;
+function nhaTick(){
+  const r=S.nha;if(!r||V.sub!=="nha"){clearInterval(nhaTimer);return}
+  r.left=Math.max(0,r.left-1);
+  const c=$("#nhaClock");if(c){const m=Math.floor(r.left/60),s=r.left%60;c.textContent=Math.floor(m/60)+":"+String(m%60).padStart(2,"0")+":"+String(s).padStart(2,"0");c.classList.toggle("low",r.left<600)}
+  if(r.left%15===0)saveLocal();
+  if(r.left===0){clearInterval(nhaTimer);toast("Time’s up");nhaSubmit()}
+}
+function renderNhaIntro(){
+  header("NHA CPT practice exam",()=>go("exam"));
+  const past=S.history.filter(h=>h.kind==="nha").slice(-5).reverse(),run=S.nha;
+  $("#app").innerHTML=`
+  <section class="card"><p class="eyebrow">Built like the real exam</p><h2>120 questions · 2 hours</h2>
+   <ul class="nhalist">
+    <li><b>100 scored + 20 unscored.</b> Like the real exam, 20 questions are “pretest” items that don’t count, and you won’t know which ones.</li>
+    <li><b>Same mix as the real test plan:</b> Safety & Compliance 26 · Patient Preparation 20 · Routine Collections 28 · Special Collections 12 · Processing 14.</li>
+    <li><b>No answers until the end.</b> Flag questions to come back to, change answers anytime, and use the review screen before you submit.</li>
+    <li><b>Scored 200–500. Passing is 390.</b> NHA doesn’t publish how raw scores convert, so this estimate counts about 70% correct as 390.</li>
+    <li><b>National answers.</b> This exam leaves out questions tied to your class slides, handout or textbook, and uses national standards (CDC, CLSI, OSHA).</li>
+   </ul></section>
+  ${run?`<section class="card"><div class="spread"><div><p class="eyebrow">In progress</p><h3>${run.items.filter(x=>x.p!==null).length} of 120 answered</h3><p class="muted small">${Math.ceil(run.left/60)} minutes left · the clock pauses while you’re away</p></div></div>
+    <div class="btns" style="margin-top:12px"><button class="btn primary" id="nhaResume">Resume exam</button><button class="btn" id="nhaRestart">Start over</button></div></section>`
+  :`<button class="btn primary block" id="nhaStart">Start the exam</button>`}
+  <p class="muted small">Pacing: about 1 minute per question. Answer everything; there’s no penalty for guessing.</p>
+  ${past.length?`<section class="card"><p class="eyebrow">Past attempts</p>${past.map(x=>`<div class="spread num" style="padding:6px 0;border-top:1px solid var(--line)"><span>${fmtDate(new Date(x.t),{month:"short",day:"numeric"})} · ${x.raw}/100</span><span class="pill ${x.scaled>=390?"ok":"bad"}">${x.scaled} · ${x.scaled>=390?"Pass":"Not yet"}</span></div>`).join("")}</section>`:""}`;
+  if($("#nhaStart"))$("#nhaStart").onclick=()=>{nhaBuild();go("exam","nha")};
+  if($("#nhaResume"))$("#nhaResume").onclick=()=>go("exam","nha");
+  if($("#nhaRestart"))$("#nhaRestart").onclick=()=>{nhaBuild();go("exam","nha")};
+}
+function renderNha(){
+  const r=S.nha;if(!r){go("exam","nhaIntro");return}
+  const it=r.items[r.i],q=Q[it.id],L="ABCD",answered=r.items.filter(x=>x.p!==null).length;
+  header("NHA CPT practice exam",()=>{clearInterval(nhaTimer);saveLocal();go("exam","nhaIntro")});
+  $("#app").innerHTML=`
+   <div class="spread nhatop"><span class="num"><b>Question ${r.i+1}</b> of 120</span><span class="timer num" id="nhaClock"></span></div>
+   <div class="bar"><i style="width:${(answered/120*100).toFixed(1)}%"></i></div>
+   <p class="qtext">${esc(nhaText(q[2]))}</p>
+   <div class="choices">${it.o.map((k,j)=>`<button class="choice ${it.p===j?"sel":""}" data-k="${j}"><span class="k">${L[j]}</span><span>${esc(q[3][k])}</span></button>`).join("")}</div>
+   <div class="btns"><button class="btn flagbtn ${it.f?"on":""}" id="nhaFlag" aria-pressed="${it.f?"true":"false"}">${it.f?"Flagged":"Flag for review"}</button><button class="btn" id="nhaRev">Review all</button></div>
+   <div class="btns"><button class="btn" id="nhaPrev" ${r.i===0?"disabled":""}>Previous</button><button class="btn primary" id="nhaNext">${r.i===119?"Review & submit":"Next"}</button></div>
+   <p class="muted small" style="text-align:center">${answered} of 120 answered · ${r.items.filter(x=>x.f).length} flagged</p>`;
+  $$(".choice").forEach(b=>b.onclick=()=>{it.p=+b.dataset.k;saveLocal();render()});
+  $("#nhaFlag").onclick=()=>{it.f=it.f?0:1;saveLocal();render()};
+  $("#nhaPrev").onclick=()=>{r.i--;saveLocal();render();window.scrollTo(0,0)};
+  $("#nhaNext").onclick=()=>{if(r.i<119){r.i++;saveLocal();render();window.scrollTo(0,0)}else go("exam","nhaReview")};
+  $("#nhaRev").onclick=()=>go("exam","nhaReview");
+  clearInterval(nhaTimer);nhaTick();r.left++;nhaTimer=setInterval(nhaTick,1000);
+}
+function renderNhaReview(){
+  const r=S.nha;if(!r){go("exam","nhaIntro");return}
+  header("Review",()=>go("exam","nha"));
+  const un=r.items.filter(x=>x.p===null).length,fl=r.items.filter(x=>x.f).length;
+  $("#app").innerHTML=`
+   <div class="spread nhatop"><span class="small"><span class="key ans"></span>Answered <span class="key"></span>Unanswered <span class="key fl"></span>Flagged</span><span class="timer num" id="nhaClock"></span></div>
+   <p class="small"><b>${120-un}</b> answered · <b>${un}</b> unanswered · <b>${fl}</b> flagged. Tap a number to go to it.</p>
+   <div class="btns">${fl?`<button class="btn" id="goFl">First flagged</button>`:""}${un?`<button class="btn" id="goUn">First unanswered</button>`:""}<button class="btn primary" id="nhaSub">Submit exam</button></div>
+   <div id="subBox"></div>
+   <div class="nhagrid">${r.items.map((x,k)=>`<button class="${x.p!==null?"ans":""} ${x.f?"fl":""}" data-g="${k}" aria-label="Question ${k+1}${x.p===null?", unanswered":""}${x.f?", flagged":""}">${k+1}</button>`).join("")}</div>`;
+  $$("[data-g]").forEach(b=>b.onclick=()=>{r.i=+b.dataset.g;go("exam","nha")});
+  if($("#goFl"))$("#goFl").onclick=()=>{r.i=r.items.findIndex(x=>x.f);go("exam","nha")};
+  if($("#goUn"))$("#goUn").onclick=()=>{r.i=r.items.findIndex(x=>x.p===null);go("exam","nha")};
+  $("#nhaSub").onclick=()=>{$("#subBox").innerHTML=`<div class="confirm"><p><b>Submit your exam?</b> ${un?un+" unanswered question"+(un>1?"s":"")+" will count as wrong.":"All questions answered."} You can’t change answers after this.</p><div class="btns"><button class="btn" id="sNo">Keep working</button><button class="btn primary" id="sYes">Submit</button></div></div>`;$("#sNo").onclick=()=>$("#subBox").innerHTML="";$("#sYes").onclick=nhaSubmit};
+  clearInterval(nhaTimer);nhaTick();r.left++;nhaTimer=setInterval(()=>{if(V.sub!=="nhaReview"){clearInterval(nhaTimer);return}V.sub="nha";nhaTick();V.sub="nhaReview"},1000);
+}
+function nhaSubmit(){
+  clearInterval(nhaTimer);
+  const r=S.nha;if(!r)return;
+  const dom={};Object.keys(NHA_PLAN).forEach(d=>dom[d]=[0,0]);let raw=0;
+  quiz=null;
+  r.items.forEach(x=>{const ok=x.p===x.ans,q=Q[x.id];
+    recordAnswer({id:x.id},ok);
+    if(x.s){dom[q[1]][1]++;if(ok){dom[q[1]][0]++;raw++}}});
+  const rec={kind:"nha",t:Date.now(),raw,scaled:nhaScaled(raw/100),dom,used:NHA_SECS-r.left,
+    items:r.items.map(x=>[x.id,x.s,x.o,x.p])};
+  S.history.push(rec);S.history=S.history.slice(-80);S.nhaLast=rec;delete S.nha;markStudy();save();
+  go("exam","nhaResult");
+}
+function renderNhaResult(){
+  const x=S.nhaLast;if(!x){go("exam","nhaIntro");return}
+  header("Your score report",()=>go("exam","nhaIntro"));
+  const pass=x.scaled>=390,mm=Math.round(x.used/60),L="ABCD";
+  const band=p=>p>=.8?["Strong","ok"]:p>=.7?["Borderline","warn"]:["Needs work","bad"];
+  const missed=V.missedOnly!==false;
+  const rows=x.items.map(([id,s,o,p],k)=>({id,s,o,p,k,ok:p===o.indexOf(0)})).filter(z=>!missed||!z.ok);
+  $("#app").innerHTML=`
+   <section class="card hero nharesult ${pass?"pass":"fail"}"><p class="eyebrow">NHA CPT practice · ${fmtDate(new Date(x.t))}</p>
+    <div class="count num">${x.scaled}</div><p class="where">Estimated scaled score · passing is 390</p>
+    <span class="weekpill">${pass?"Pass":"Not yet"} · ${x.raw} of 100 scored correct · ${mm} min</span></section>
+   <section class="card"><p class="eyebrow">By content area (scored items)</p><div class="stack" style="gap:12px;padding-top:6px">
+    ${Object.entries(x.dom).map(([d,[c,n]])=>{const p=n?c/n:0,[lb,cl]=band(p);return `<div><div class="spread small"><b>${esc(DOMAINS[d])}</b><span class="num">${c}/${n} · <span class="pill ${cl}">${lb}</span></span></div><div class="bar"><i style="width:${(p*100).toFixed(0)}%;background:var(--${cl})"></i></div></div>`}).join("")}
+   </div><p class="muted small" style="margin-top:10px">The real score report shows the same five areas. Strong = 80%+, borderline = 70–79%, needs work = under 70%.</p></section>
+   <div class="btns"><button class="btn primary" id="nhaAgain">New practice exam</button><button class="btn" id="nhaFix">Fix my misses</button></div>
+   <div class="spread"><h3>${missed?"Questions you missed":"All 120 questions"}</h3><button class="btn" id="nhaToggle">${missed?"Show all":"Missed only"}</button></div>
+   <div class="stack" style="gap:10px;padding:0">${rows.length?rows.map(z=>{const q=Q[z.id],a=z.o.indexOf(0);return `<div class="card review ${z.ok?"":"miss"}"><p class="muted small">Q${z.k+1} · ${esc(DOMAINS[q[1]])}${z.s?"":" · unscored pretest"}</p><p style="margin:4px 0 8px"><b>${esc(nhaText(q[2]))}</b></p>
+     <p class="small">${z.p===null?"<span class=\"bad-t\">Not answered</span>":z.ok?"<span class=\"ok-t\">Your answer: "+L[z.p]+". "+esc(q[3][z.o[z.p]])+"</span>":"<span class=\"bad-t\">Your answer: "+L[z.p]+". "+esc(q[3][z.o[z.p]])+"</span>"}</p>
+     ${z.ok?"":`<p class="small ok-t">Correct: ${L[a]}. ${esc(q[3][0])}</p>`}${q[4]?`<p class="muted small" style="margin-top:4px">${esc(q[4])}</p>`:""}</div>`}).join(""):`<p class="muted">Nothing missed. Nice work.</p>`}</div>`;
+  $("#nhaAgain").onclick=()=>{nhaBuild();go("exam","nha")};
+  $("#nhaFix").onclick=()=>{openMisses().length?startQuiz("misses"):toast("No misses to fix right now")};
+  $("#nhaToggle").onclick=()=>{V.missedOnly=!missed;render()};
+}
+
+/* =========================================================
    MOCK EXAM
    ========================================================= */
 function renderExamHome(){
   header("Mock exam");
   const ex=S.history.filter(h=>h.kind==="exam").slice(-5).reverse(),pool=examPool().length,d=studyDay();
   $("#app").innerHTML=`
-   <section class="card"><p class="eyebrow">NHA CPT format</p><h2>Practice under exam conditions</h2>
+   <button class="action nhacard" id="toNha"><span class="wnum num" style="width:46px">120</span><div class="grow"><p class="eyebrow">National exam</p><h3>NHA CPT practice exam</h3><p class="muted small">Built like the real one: 100 scored + 20 unscored, 2 hours, scored 200–500${S.nha?" · in progress":""}</p></div>${chev}</button>
+   <section class="card"><p class="eyebrow">Quick practice</p><h2>Timed mock exams</h2>
    <p class="muted small" style="margin-top:6px">The real NHA exam: 120 questions in 2 hours, passing at a scaled 390 of 500. Here you get the same pace (about 72 seconds a question) and no answers until the end.</p></section>
    <p class="muted small">${pool} questions from what you’ve been assigned so far (Days 1–${OPEN_THROUGH} and your handout). The 100-question set works as a mock final.</p>
    <div class="stack" style="gap:10px;padding:0">
     ${[[25,"Quick set","30 min"],[50,"Half exam","1 hr"],[100,"Full length","2 hr"]].map(([n,l,t])=>`<button class="action" data-n="${n}"><span class="wnum num" style="width:46px">${n}</span><div class="grow"><h3>${l}</h3><p class="muted small">${Math.min(n,pool)} questions · ${t}</p></div>${chev}</button>`).join("")}
    </div>
-   <details class="card" id="diffs"><summary><b>When your sources disagree</b> <span class="muted small">· ${22} spots</span></summary><p class="muted small" style="margin-top:8px">If a question names a source (“per your slides”, “per your textbook”), answer with that one. If it doesn’t, go with your slides; your instructor writes the exam from them.</p><div class="tubetable"><div class="trow"><div class="grow"><b>Handwashing</b><p class="muted small">Slides: lather at least 15 seconds. CDC: 20 seconds.</p></div></div><div class="trow"><div class="grow"><b>Heart rate</b><p class="muted small">Slides: 60–80 beats/min. Most references: 60–100.</p></div></div><div class="trow"><div class="grow"><b>Adult CPR depth</b><p class="muted small">Slides: 1.5–2 in. American Heart Association: at least 2 in.</p></div></div><div class="trow"><div class="grow"><b>HbA1c</b><p class="muted small">Class handout and textbook: 4–6 weeks. NHA and national references: about 2–3 months.</p></div></div><div class="trow"><div class="grow"><b>Tube inversions</b><p class="muted small">Slides: 8–10 for every tube. Textbook appendix: light blue 3–4, serum 5–6.</p></div></div><div class="trow"><div class="grow"><b>Capillary sticks</b><p class="muted small">Slides: preferred under 1 year, heel up to 1 year. Textbook: under 2 years, heel under 6 months.</p></div></div><div class="trow"><div class="grow"><b>Fingerstick microtube</b><p class="muted small">Slides: invert 10 times. Textbook: lavender microtubes need at least 20 mixes.</p></div></div><div class="trow"><div class="grow"><b>Fasting glucose</b><p class="muted small">Day 3 slides: 70–110. POCT handout: 77–99.</p></div></div><div class="trow"><div class="grow"><b>Total cholesterol</b><p class="muted small">Day 3 slides: 140–200. POCT handout: under 200.</p></div></div><div class="trow"><div class="grow"><b>Newborn spots drying</b><p class="muted small">Slides: at least 4 hours. Textbook appendix: about 3 hours.</p></div></div><div class="trow"><div class="grow"><b>Iodine allergy (cultures)</b><p class="muted small">Slides: chlorhexidine. Textbook: 4 alcohol cleanings.</p></div></div><div class="trow"><div class="grow"><b>Semen transport</b><p class="muted small">Slides: warm, 36–38 °C, never refrigerate. Textbook: room temperature.</p></div></div><div class="trow"><div class="grow"><b>Urine culture tube</b><p class="muted small">Slides: room temperature up to 72 hours. Handout: gray C&S tube 48 hours.</p></div></div><div class="trow"><div class="grow"><b>Culture skin prep</b><p class="muted small">Slides: back and forth, 1 minute each. Textbook: concentric circles for alcohol/iodine.</p></div></div><div class="trow"><div class="grow"><b>Re-touching the site</b><p class="muted small">Slides: never re-palpate after cleaning. Textbook: depends on the facility.</p></div></div><div class="trow"><div class="grow"><b>Urine pH</b><p class="muted small">Slides: 5.5–8.0. Most references: 4.5–8.0.</p></div></div><div class="trow"><div class="grow"><b>Hemolysis</b><p class="muted small">Slides: a phlebotomist collection error. Textbook: sometimes the patient’s condition.</p></div></div><div class="trow"><div class="grow"><b>Fridge temperature</b><p class="muted small">2–8 °C is 35.6–46.4 °F (the slide’s °F numbers are a typo).</p></div></div><div class="trow"><div class="grow"><b>Serum separation</b><p class="muted small">Slides: within 2 hours after spinning. CLSI: within 2 hours of collection.</p></div></div><div class="trow"><div class="grow"><b>Coag testing</b><p class="muted small">Slides: within 1 hour (PT up to 24 h). CLSI allows PTT up to 4 hours.</p></div></div><div class="trow"><div class="grow"><b>Automated carrier</b><p class="muted small">Slides: a courier with a vehicle. Elsewhere it usually means a robotic track system.</p></div></div><div class="trow"><div class="grow"><b>Arterial sticks</b><p class="muted small">CPT I phlebotomists don’t do them; in California a CPT II can.</p></div></div></div></details>
+   <details class="card" id="diffs"><summary><b>When your sources disagree</b> <span class="muted small">· ${22} spots</span></summary><p class="muted small" style="margin-top:8px">If a question names a source (“per your slides”, “per your textbook”), answer with that one. If it doesn’t, go with your slides; your instructor writes the exam from them. <b>For the NHA national exam, use the national standard</b> (CDC, CLSI, AHA, NHA) instead.</p><div class="tubetable"><div class="trow"><div class="grow"><b>Handwashing</b><p class="muted small">Slides: lather at least 15 seconds. CDC: 20 seconds.</p></div></div><div class="trow"><div class="grow"><b>Heart rate</b><p class="muted small">Slides: 60–80 beats/min. Most references: 60–100.</p></div></div><div class="trow"><div class="grow"><b>Adult CPR depth</b><p class="muted small">Slides: 1.5–2 in. American Heart Association: at least 2 in.</p></div></div><div class="trow"><div class="grow"><b>HbA1c</b><p class="muted small">Class handout and textbook: 4–6 weeks. NHA and national references: about 2–3 months.</p></div></div><div class="trow"><div class="grow"><b>Tube inversions</b><p class="muted small">Slides: 8–10 for every tube. Textbook appendix: light blue 3–4, serum 5–6.</p></div></div><div class="trow"><div class="grow"><b>Capillary sticks</b><p class="muted small">Slides: preferred under 1 year, heel up to 1 year. Textbook: under 2 years, heel under 6 months.</p></div></div><div class="trow"><div class="grow"><b>Fingerstick microtube</b><p class="muted small">Slides: invert 10 times. Textbook: lavender microtubes need at least 20 mixes.</p></div></div><div class="trow"><div class="grow"><b>Fasting glucose</b><p class="muted small">Day 3 slides: 70–110. POCT handout: 77–99.</p></div></div><div class="trow"><div class="grow"><b>Total cholesterol</b><p class="muted small">Day 3 slides: 140–200. POCT handout: under 200.</p></div></div><div class="trow"><div class="grow"><b>Newborn spots drying</b><p class="muted small">Slides: at least 4 hours. Textbook appendix: about 3 hours.</p></div></div><div class="trow"><div class="grow"><b>Iodine allergy (cultures)</b><p class="muted small">Slides: chlorhexidine. Textbook: 4 alcohol cleanings.</p></div></div><div class="trow"><div class="grow"><b>Semen transport</b><p class="muted small">Slides: warm, 36–38 °C, never refrigerate. Textbook: room temperature.</p></div></div><div class="trow"><div class="grow"><b>Urine culture tube</b><p class="muted small">Slides: room temperature up to 72 hours. Handout: gray C&S tube 48 hours.</p></div></div><div class="trow"><div class="grow"><b>Culture skin prep</b><p class="muted small">Slides: back and forth, 1 minute each. Textbook: concentric circles for alcohol/iodine.</p></div></div><div class="trow"><div class="grow"><b>Re-touching the site</b><p class="muted small">Slides: never re-palpate after cleaning. Textbook: depends on the facility.</p></div></div><div class="trow"><div class="grow"><b>Urine pH</b><p class="muted small">Slides: 5.5–8.0. Most references: 4.5–8.0.</p></div></div><div class="trow"><div class="grow"><b>Hemolysis</b><p class="muted small">Slides: a phlebotomist collection error. Textbook: sometimes the patient’s condition.</p></div></div><div class="trow"><div class="grow"><b>Fridge temperature</b><p class="muted small">2–8 °C is 35.6–46.4 °F (the slide’s °F numbers are a typo).</p></div></div><div class="trow"><div class="grow"><b>Serum separation</b><p class="muted small">Slides: within 2 hours after spinning. CLSI: within 2 hours of collection.</p></div></div><div class="trow"><div class="grow"><b>Coag testing</b><p class="muted small">Slides: within 1 hour (PT up to 24 h). CLSI allows PTT up to 4 hours.</p></div></div><div class="trow"><div class="grow"><b>Automated carrier</b><p class="muted small">Slides: a courier with a vehicle. Elsewhere it usually means a robotic track system.</p></div></div><div class="trow"><div class="grow"><b>Arterial sticks</b><p class="muted small">CPT I phlebotomists don’t do them; in California a CPT II can.</p></div></div></div></details>
    ${ex.length?`<section class="card"><p class="eyebrow">Past mock exams</p>${ex.map(x=>`<div class="spread num" style="padding:6px 0;border-top:1px solid var(--line)"><span>${fmtDate(new Date(x.t),{month:"short",day:"numeric"})} · ${x.n} q</span><span class="pill ${x.pct>=75?"ok":"bad"}">${x.pct}%</span></div>`).join("")}</section>`:""}`;
   $$("[data-n]").forEach(b=>b.onclick=()=>startQuiz("exam",+b.dataset.n));
+  $("#toNha").onclick=()=>go("exam","nhaIntro");
 }
 
 /* =========================================================

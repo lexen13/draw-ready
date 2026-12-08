@@ -273,6 +273,24 @@ select{background:var(--surface);border:1px solid var(--line-strong);border-radi
 .card.review.miss{border-left:4px solid var(--bad)}
 .ok-t{color:var(--ok);font-weight:600}.bad-t{color:var(--bad);font-weight:600}
 .hero.nharesult.pass{background:var(--ok)}
+
+/* Pocket-Prep-style modes */
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mode{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-height:92px;color:var(--ink)}
+.mode b{font-size:15px}.mode span{font-size:12.5px;color:var(--muted);line-height:1.35}
+.mode:active{transform:scale(.98)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font:600 14px/1.2 inherit;min-height:40px}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.flagq{border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:4px 10px;font:600 12px/1.2 inherit;margin-right:4px}
+.flagq.on{background:color-mix(in srgb,var(--warn) 20%,var(--surface));border-color:var(--warn);color:var(--ink)}
+.statgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:2px}
+.stat b{font-size:26px;line-height:1.1}.stat span{font-size:12.5px;color:var(--muted)}
+.readybar{flex-direction:row!important;align-items:center!important}
+.action.lvl{flex-direction:row!important}
+.lvlup{border-color:var(--ok);background:var(--ok-soft)}
+.qotd .qtext{font-size:17px}
 </style>
 </head><body>
 <div class="wrap">
@@ -1996,6 +2014,790 @@ TESTS.forEach(x=>CARDS.push([0,x.t,`${x.tube} · ${x.spec} · ${x.note}`]));
 [9,"H","A urine specimen can’t be tested within about 2 hours. You:",["Refrigerate it","Leave it in a warm room","Freeze it","Shake it"],""],
 [9,"H","An aliquot tube must be:",["Labeled with the same patient information as the original","Left unlabeled","Labeled with only the test","Labeled after testing"],""]
 ].forEach(q=>Q.push(q));
+/* ---------- Explanations for every national-bank question (by id) ---------- */
+const WHY1={
+77:"Phlebitis is inflammation of a vein, often from repeated punctures or IV use. Thrombosis is a clot, syncope is fainting, petechiae are tiny red spots.",
+91:"Minors can’t legally consent to most procedures, so a parent or legal guardian gives consent (unless the minor is emancipated or state law allows).",
+96:"Latex allergies can cause severe reactions, so every latex item is swapped: nitrile or vinyl gloves, a latex-free tourniquet, and a latex-free bandage.",
+100:"Oral drugs must be absorbed through the gut first, so the peak comes later than IV (30 min) or IM (1 hour): about 1–2 hours after the dose.",
+104:"Fully extended, palm up, supported on an armrest straightens the antecubital area and brings the veins forward. A bent or hanging arm hides them.",
+118:"Hemo = blood, lysis = breaking apart. Hemolysis releases RBC contents like potassium into the serum and can ruin results.",
+119:"Hemostasis is the body stopping blood loss: vessel spasm, platelet plug, then coagulation. Destroyed RBCs would be hemolysis.",
+120:"Iatrogenic means caused by medical care. Drawing too much blood over time, especially in infants and ICU patients, can cause anemia.",
+121:"Hematocrit is the percent of whole blood made up of packed red cells after spinning. Plasma is the liquid part.",
+125:"A pathogen is specifically a microorganism that causes disease. Many microorganisms are harmless, so not every microbe is a pathogen.",
+126:"Sputum is mucus coughed up from deep in the lungs and airways. Saliva from the mouth is not sputum and contaminates the sample.",
+127:"HIPAA (Health Insurance Portability and Accountability Act) protects patient health information. Needle safety falls under OSHA, lab quality under CLIA.",
+131:"OSHA is the federal agency that sets and enforces workplace safety rules, including the Bloodborne Pathogens Standard.",
+141:"Under OSHA, employers must offer the hepatitis B vaccine free to employees with possible exposure to blood.",
+145:"Hospital-acquired (nosocomial) infections most often involve the urinary tract (catheters), surgical wounds and the respiratory tract.",
+146:"Chemotherapy and HIV weaken the immune system, so these patients get infections more easily and may need protective precautions.",
+148:"Scabies spreads by skin-to-skin contact and contaminated items, so contact precautions (gown and gloves) are used.",
+151:"TB spreads through the air, so an airborne isolation room uses negative pressure and special ventilation so air doesn’t flow into the hallway.",
+155:"Class B fires involve flammable liquids and gases like gasoline, oil and paint. Remember B for barrel.",
+156:"Class C fires involve energized electrical equipment. Remember C for current; never use water on them.",
+157:"Class D fires involve combustible metals like magnesium. Remember D for dynamite or dense metals.",
+162:"A Safety Data Sheet (formerly MSDS) tells you a chemical’s hazards, safe handling, PPE, spill cleanup and first aid.",
+163:"OSHA requires employers to provide confidential medical evaluation and follow-up after a bloodborne exposure, at no cost to the worker.",
+164:"A biohazard is any biological material that could harm people, other living things or the environment, such as blood or body fluids.",
+165:"Spun whole blood separates into about 55% plasma on top and 45% formed elements (mostly RBCs) on the bottom.",
+166:"Erythro = red, cyte = cell. Leukocytes are white cells; thrombocytes are platelets.",
+167:"Thrombo = clot, cyte = cell. Platelets (thrombocytes) start clotting.",
+168:"Leuko = white, cyte = cell. Leukocytes fight infection.",
+169:"Eosinophils fight parasitic infections and are involved in allergic reactions.",
+170:"Basophils release histamine and heparin during allergic and inflammatory reactions.",
+171:"Neutrophils are the most common WBC and the first responders to bacterial and fungal infections.",
+172:"Monocytes become macrophages that engulf and remove debris, dead cells and pathogens.",
+173:"Red blood cells circulate about 120 days before the spleen and liver remove them.",
+174:"Platelets stick to the injured vessel wall and form a plug, starting the clotting process.",
+175:"Arteries carry blood away from the heart (A for away), under higher pressure, which is why they have a pulse.",
+176:"Capillaries are the tiny vessels linking arterioles to venules, where oxygen and nutrients exchange with tissues.",
+178:"Hematocrit is the percentage of total blood volume made up of red blood cells.",
+181:"A differential reports the percent of each WBC type: neutrophils, lymphocytes, monocytes, eosinophils and basophils.",
+184:"Clotting factors are numbered with Roman numerals I through XIII (there is no factor VI).",
+188:"EDTA binds (chelates) calcium, which the clotting process needs, so blood can’t clot.",
+189:"Heparin works with antithrombin to block thrombin and thromboplastin, stopping clot formation without removing calcium.",
+191:"The atria are the two upper receiving chambers. The ventricles are the lower pumping chambers.",
+193:"Myo = muscle. The myocardium is the thick muscle layer that contracts to pump blood.",
+196:"Veins have one-way valves that keep blood moving toward the heart under low pressure.",
+197:"The skin (integumentary system) is the body’s largest organ by surface area and weight.",
+199:"Troponin and CK-MB are cardiac markers released when heart muscle is damaged, as in a heart attack.",
+200:"Endocrinology treats hormone glands like the thyroid, pancreas and adrenals.",
+203:"Whole blood keeps the cells intact, which tests like a CBC (cell counts) and blood bank work need. It’s collected in an anticoagulant tube.",
+204:"Coagulation tests need citrated plasma from a light blue tube so clotting factors are preserved and measured accurately.",
+205:"Most chemistry and immunology tests are run on serum, the liquid left after blood clots.",
+206:"EDTA works by binding calcium, so EDTA plasma would show falsely low calcium.",
+207:"SPS (sodium polyanethol sulfonate) blocks the immune system’s complement and phagocytes so bacteria survive to be cultured.",
+211:"Icteric (high bilirubin) and lipemic (high fats) serum come from the patient’s condition or diet, not from how the blood was drawn.",
+212:"Arterial blood is collected mainly for blood gases (pH, O₂, CO₂), which show how well the lungs are working.",
+215:"Anatomic (surgical) pathology studies tissue samples, like biopsies. Clinical pathology covers the blood and fluid testing labs.",
+217:"Immunohematology (the blood bank) handles blood typing, crossmatching and transfusions.",
+219:"Immunology (serology) detects antibodies and antigens in serum, such as for infections or autoimmune disease.",
+220:"ANA (antinuclear antibody) is a screening test for autoimmune diseases, especially lupus.",
+221:"The CBC is the most commonly ordered hematology test: RBC, WBC, platelets, hemoglobin and hematocrit.",
+224:"APTT (PTT) monitors heparin therapy. PT/INR monitors Coumadin (warfarin).",
+225:"A first morning specimen is the most concentrated, making it the best sample for routine urinalysis.",
+226:"CLIA sorts tests by complexity: waived (simple, low risk), moderate complexity and high complexity.",
+227:"A clinical laboratory scientist needs a bachelor’s degree plus clinical lab training (and usually certification).",
+228:"A pathologist is a physician (MD or DO) trained in lab medicine who usually directs the lab.",
+229:"The kidneys clear BUN and creatinine, so high levels point to kidney disease.",
+230:"The pancreas makes amylase and lipase. High levels suggest pancreatitis.",
+231:"ESR (sed rate) measures how fast RBCs settle. A faster rate signals inflammation.",
+233:"HbA1c reflects average glucose over about 2–3 months, so fasting isn’t needed. It’s whole blood in a lavender EDTA tube.",
+234:"Glucose is drawn in a gray tube because sodium fluoride stops cells from using up the glucose.",
+235:"Post = after, prandial = meal. A postprandial test is timed after eating.",
+236:"RPR is a screening test for syphilis.",
+237:"NPO is Latin, nil per os: nothing by mouth.",
+238:"QNS means quantity not sufficient: too little specimen to run the test.",
+239:"STAT (from the Latin statim) means immediately. STAT specimens are collected and delivered first.",
+240:"A fomite is a nonliving object, like a doorknob or tourniquet, that can carry infectious organisms.",
+241:"Hemat = blood, uria = urine. Hematuria can come from infection, stones, trauma or cancer.",
+242:"QA is the big-picture, ongoing program of policies and procedures that makes sure specimens and results are handled correctly every time.",
+245:"The Joint Commission requires lab procedure manuals to be reviewed at least annually.",
+246:"About 70–80% of medical decisions depend on lab results, which is why specimen quality matters so much.",
+247:"The pre-analytical phase (before testing) covers ordering, patient prep, ID, collection and transport. That’s the phlebotomist’s part, and where most lab errors happen.",
+248:"A valid result is accurate (close to the true value) and reproducible (the same on repeat testing).",
+250:"Some medications interfere with tests, so the provider may have the patient stop them about 4–24 hours before the draw.",
+253:"IV fluid diluting the sample can make serum look crystal clear with impossible values, like very high glucose or electrolytes.",
+255:"Cells keep using glucose, so it drops (about 5–7% per hour), and they leak potassium, so it rises.",
+256:"Serum or plasma should be separated from cells within 2 hours of collection to keep analytes stable.",
+257:"An aliquot is a portion of a specimen moved to another tube so different tests or labs can use it.",
+258:"Cortisol peaks in the morning and falls during the day (diurnal variation), so it must be drawn at the ordered time.",
+259:"A tourniquet causes stasis and muscle activity that raise lactate, so lactate may be drawn with no tourniquet.",
+261:"Wet ice (an ice slurry) is crushed ice mixed with water, so the whole tube is evenly chilled.",
+262:"Light breaks down bilirubin, so an unprotected sample reads falsely low.",
+264:"Anticoagulant tubes must be gently inverted right away. Too little mixing leaves blood that clots in tiny clumps.",
+266:"Most blood work prep means fasting (nothing but water) and/or holding certain medications as ordered.",
+267:"Aldosterone changes with body position, so the patient lies down (recumbent) about 30 minutes before the draw.",
+268:"Cold agglutinins attach to RBCs when blood cools, so tubes are pre-warmed to 37 °C and delivered STAT.",
+274:"Heel sticks go on the medial or lateral plantar surface, where there’s enough tissue over the bone.",
+275:"The lateral (or medial) plantar surface is safe. The center, back curve and arch are too close to bone, nerves and tendons.",
+276:"Cutting across the grooves lets a round drop form. Cutting along them lets blood run down the lines.",
+277:"The first drop has tissue fluid and alcohol residue that dilute and contaminate the specimen.",
+280:"The middle or ring finger of the non-dominant hand has enough tissue and fewer complications. Avoid the thumb (pulse), index (calloused) and pinky (thin).",
+281:"Puncturing across the fingerprint lines, off center on the fleshy pad, gives a round drop and avoids the bone.",
+282:"Hard squeezing or milking breaks RBCs (hemolysis) and pushes tissue fluid into the sample.",
+286:"Point-of-care testing is done at or near the patient (bedside, clinic) for fast results.",
+287:"Most POCT tests, like glucose meters and urine dipsticks, are CLIA-waived: simple with low risk of error.",
+288:"POCT uses tiny samples, so any error, like a bad drop or contamination, has a bigger effect on the result.",
+302:"Septicemia is infection in the blood. When bacteria are the cause, it’s called bacteremia.",
+304:"A set is one aerobic bottle (organisms that need oxygen) and one anaerobic bottle (organisms that grow without it).",
+307:"Skin bacteria are the main cause of false-positive cultures, so careful site antisepsis is the most important step.",
+309:"Chlorhexidine is applied with a back-and-forth scrub (about 30 seconds) and left to air dry.",
+310:"Touching the cleaned site with a finger that hasn’t been prepped puts skin bacteria back on it.",
+311:"A false-positive culture leads to extra tests, antibiotics and longer stays, costing thousands of dollars.",
+312:"Culture bottles are typically incubated and monitored for about 5 days before being called negative.",
+314:"With a syringe there’s no air in the tubing, so the anaerobic bottle is filled first to protect the oxygen-free organisms.",
+316:"IV lines can be contaminated and dilute the sample, so cultures are drawn by fresh venipuncture.",
+317:"Toddlers fear separation, so keep the parent close and draw quickly.",
+318:"School-age children fear losing control, so explain simply and let them make small choices.",
+319:"Teens value privacy and may hide fear. Ask whether they want a parent present.",
+320:"Respect older adults: use Mr. or Ms. and their last name. Pet names like “honey” are condescending.",
+323:"Fistulas and vascular access devices are reserved for dialysis or nursing use. Phlebotomists don’t draw from them without special training.",
+324:"A patient who is still bleeding needs pressure and help before leaving. Notify the nurse or provider.",
+325:"Lactate rises with tourniquet stasis and fist clenching, so it’s drawn without a tourniquet when possible.",
+326:"ACTH, cortisol, TSH and iron follow a daily rhythm, so draw times matter.",
+330:"Specimens that could be legal evidence, like paternity, rape kits and criminal DNA, need a documented chain of custody.",
+331:"Infectious-substance packages carry a label directing that, in case of breakage, the CDC be notified.",
+332:"Assault is the threat or attempt to touch someone that causes fear, even if no contact happens.",
+333:"Battery is actually touching someone without consent, such as drawing blood after they refused.",
+334:"Malpractice is negligence by a professional in the course of their work.",
+335:"Negligence is failing to act the way a reasonably careful professional would.",
+336:"Standard of care is what a reasonable, trained person would do in the same situation. Courts use it to judge negligence.",
+340:"CMS (Centers for Medicare & Medicaid Services) issues CLIA certificates to labs.",
+341:"The Joint Commission is a voluntary, independent agency that accredits hospitals and labs. It’s not a government agency.",
+342:"NIOSH is the research arm under the CDC that studies workplace safety. OSHA enforces the rules.",
+343:"CAP (College of American Pathologists) is a professional group of board-certified pathologists that accredits labs.",
+344:"The 2001 revision followed the Needlestick Safety and Prevention Act, which required safety-engineered sharps and a sharps injury log.",
+345:"A culture needs an uncontaminated sample, so the patient cleans first and catches the midstream portion in a sterile cup.",
+347:"Refrigeration keeps the 24-hour urine from breaking down or growing bacteria during the long collection.",
+350:"Morning sputum is most concentrated. A deep cough brings up lung secretions, not saliva, into a sterile cup.",
+355:"After about 1 hour, EDTA changes cell shape, so smears are made within 1 hour of collection.",
+358:"Polycythemia (too many RBCs) and hemochromatosis (too much iron) are treated by removing blood.",
+360:"Taking more than about 10% of a patient’s blood volume, especially an infant’s, can cause anemia or worse.",
+362:"Every person who handles the specimen signs and dates the form, keeping an unbroken legal record.",
+430:"OSHA writes and enforces the Bloodborne Pathogens Standard in the workplace.",
+431:"NIOSH researches workplace hazards and recommends safety practices.",
+432:"The CDC tracks diseases and publishes guidelines on PPE, sharps safety and hand hygiene.",
+433:"CLIA sets federal standards for lab quality control, test management and personnel qualifications.",
+435:"National Patient Safety Goals require two identifiers, such as full name plus date of birth or medical record number. Never the room number.",
+436:"The Joint Commission’s accreditation standards shape what’s expected as the standard of care.",
+438:"Documentation is legal: use ink, write legibly, and complete every field. Errors are corrected with a single line, initials and date.",
+440:"The exposure report covers the incident (where, what equipment, what PPE), not personal details like your home address.",
+442:"NFPA diamond ratings go 0–4, where 4 is the most severe hazard.",
+444:"On the NFPA diamond, red is flammability (fire hazard)."
+};
+const WHY2={
+445:"Yellow on the NFPA diamond is instability or reactivity: how likely the chemical is to react or explode.",
+446:"White on the NFPA diamond shows special hazards, like W with a line through it (reacts with water) or OX (oxidizer).",
+448:"Mount the sharps container within arm’s reach and below eye level, so you can see the opening and drop sharps in safely.",
+450:"Hepatitis B is the most transmissible bloodborne virus after a needlestick, much more than HIV, which is why the HBV vaccine is required.",
+458:"Droplet diseases (flu, pertussis, mumps) spread in large droplets within a few feet, so a surgical mask is enough.",
+459:"Contact precautions (MRSA, C. diff, scabies) require gloves and a gown because spread is by touch.",
+461:"Face protection is worn whenever splashes are possible, such as when opening tubes or aliquoting.",
+462:"Peel the first glove off inside out, hold it in the gloved hand, then slide a clean finger under the second glove and peel it over the first.",
+463:"Hand hygiene is the single most effective way to prevent the spread of infection.",
+466:"Use the paper towel to turn off the faucet so clean hands don’t touch the dirty handle.",
+468:"A patient who fainted may not swallow well yet, so food or drink could cause choking. Wait until they’re fully alert.",
+470:"Adult CPR uses 30 compressions to 2 breaths, for one or two rescuers.",
+471:"High-quality compressions are 100–120 per minute.",
+473:"Brain cells begin dying after about 4–6 minutes without oxygen, which is why CPR must start right away.",
+475:"Class B fires are flammable liquids and gases like gas, oil and paint.",
+476:"Class K fires are kitchen fires involving cooking oils and fats.",
+477:"The heart is roughly the size of the person’s closed fist.",
+479:"The pericardium is the protective sac surrounding the heart.",
+480:"Epi = upon. The epicardium is the outer layer of the heart wall.",
+481:"Endo = within. The endocardium lines the inside of the chambers and valves.",
+482:"The ventricles are the lower pumping chambers. The left ventricle pumps to the whole body.",
+484:"Each heartbeat is atrial contraction, then ventricular contraction, then relaxation (recovery).",
+485:"Arteries carry pressurized blood from the heart, so you can feel a pulse. Avoid them during venipuncture.",
+487:"Venules are the small veins that collect blood from capillaries and drain into larger veins.",
+488:"Veins return blood to the heart. Except the pulmonary veins, they carry deoxygenated blood.",
+490:"Plasma is about 90% water plus proteins, nutrients, hormones, antibodies, electrolytes and wastes.",
+491:"A low hematocrit means fewer red cells: anemia. A high hematocrit suggests polycythemia or dehydration.",
+492:"Removing blood lowers the RBC count in polycythemia vera and the iron level in hemochromatosis.",
+494:"In clot retraction, the clot contracts and pulls the edges of the vessel tear together.",
+496:"Fibrin strands can clog lab instruments and change results, so they stay behind when aliquoting. Report a tube that was spun too early.",
+497:"Plasma is unclotted, so it still contains fibrinogen. Serum is what’s left after fibrinogen is used up in the clot.",
+498:"Type O red cells have neither A nor B antigens, which is why O negative can be given to anyone.",
+499:"Type AB red cells carry both A and B antigens and have no anti-A or anti-B antibodies.",
+500:"Rh (D) is a protein on the RBC surface. Having it makes you Rh positive.",
+501:"O negative cells lack A, B and Rh antigens, so they won’t trigger those antibodies in a recipient.",
+502:"AB positive patients have no anti-A, anti-B or anti-Rh antibodies, so they can receive any ABO/Rh type.",
+504:"Keeping the bag below the arm lets gravity help the blood flow into it.",
+505:"Never combine bags: each unit must stay a single, sterile, traceable collection.",
+506:"Gentle hand opening and closing keeps blood flowing without the hard pumping that changes results or causes problems.",
+507:"Whole-blood donors must wait at least 56 days (8 weeks) to rebuild their red cells and iron.",
+510:"Plasmapheresis removes plasma and returns the cells to the donor.",
+513:"Small total blood volume (infants) or fragile health (older, critically ill, underweight patients) makes repeated draws more dangerous.",
+516:"The superior and inferior vena cavae are the large veins returning deoxygenated blood to the right atrium.",
+517:"Osmosis is water moving across a semipermeable membrane toward the side with more dissolved particles.",
+518:"Diffusion is particles moving from an area of high concentration to low until they’re balanced.",
+521:"OSHA requires a written exposure control plan describing how the workplace prevents and responds to bloodborne exposures.",
+522:"Means of transmission is how the pathogen travels to a new host: contact, droplet, airborne, vehicle or vector.",
+524:"Factor III is tissue thromboplastin (tissue factor), released by damaged tissue to start the extrinsic pathway.",
+534:"Factor IX is the Christmas factor, named for the first patient (Stephen Christmas). A deficiency causes hemophilia B.",
+535:"Factor XII is the Hageman factor, named after the patient in whom it was discovered.",
+538:"Infants under 1 year have too little tissue in their fingers, so the heel is used.",
+539:"A skin puncture opens capillaries, arterioles and venules, so the blood is a mix. Normal ranges can differ slightly from venous.",
+540:"Capillary punctures collect only small amounts, so tests needing large volumes require venipuncture.",
+542:"Holding the hand below heart level lets gravity improve blood flow to the fingertip.",
+544:"The pinky has little tissue over the bone, so a lancet could hit bone and cause infection.",
+547:"The first drop has tissue fluid and alcohol residue that would dilute or hemolyze the sample.",
+549:"Cold, blue, swollen, scarred or rashy fingers give poor flow, contaminated samples or more infection risk.",
+553:"Povidone-iodine contaminating the sample falsely raises potassium, phosphorus and uric acid. Use 70% alcohol for skin punctures.",
+554:"Infants don’t have enough tissue between the fingertip skin and bone, so the heel is safer.",
+556:"Lying supine keeps the infant steady and lets the leg hang slightly lower to improve flow.",
+557:"The back of the heel has very little tissue over the calcaneus bone, so a puncture could cause bone infection.",
+559:"Let drops fall into the microtube. Scraping the skin hemolyzes and contaminates the sample.",
+561:"Collecting the EDTA tube first, before platelets clump at the site, gives accurate platelet counts.",
+562:"Newborn screening is collected within 24–72 hours after birth so treatable disorders are caught early.",
+563:"Before 24 hours, PKU and other disorders may not show up yet, so a repeat specimen is needed.",
+565:"Galactosemia is a missing enzyme that converts galactose to glucose, so galactose builds up and causes harm.",
+566:"Toxoplasmosis is a parasite found in cat feces and undercooked meat, and it’s dangerous to a fetus.",
+571:"The first drop has tissue fluid, so smears are made from the second drop.",
+572:"EDTA starts changing cell shape after about an hour, so smears from lavender tubes are made within 1 hour.",
+573:"The wedge (push) method spreads the drop into a thin film with a feathered edge for counting cells.",
+574:"The drop goes about ½ inch from the frosted end so there’s room to spread it.",
+576:"Air drying keeps cells intact. Blowing or heating distorts them.",
+577:"A reference range is the expected range in healthy people, used to flag a result as normal or abnormal.",
+584:"QC checks precision, meaning the test gives consistent, reliable results over time.",
+586:"Out-of-range controls mean results can’t be trusted. Recheck the controls, find the cause, and test no patients until QC passes.",
+587:"The QC log documents when controls were run, the results, and which meter (serial number) they belong to.",
+588:"Heat, moisture and air ruin test strips, so keep them at room temperature in a closed, dry container.",
+589:"Clean and disinfect the meter between patients per the manufacturer, often with an approved alcohol or disinfectant wipe.",
+591:"Analytical communicators want facts, data and logic.",
+592:"Functional communicators want details, step-by-step plans and timelines.",
+593:"Intuitive communicators focus on the big picture, not details.",
+594:"Personal communicators value emotions and relationships.",
+596:"Nonverbal communication is body language: facial expressions, posture, gestures and eye contact.",
+599:"Describe each step aloud before you do it, and guide the patient safely, since they can’t see what’s happening.",
+600:"Service animals are working animals. Don’t pet or distract them, and let them stay with the patient.",
+604:"Lab data needs patient ID, the ordering provider, the test, and the date, time and source of collection.",
+605:"CLIA-waived tests are simple, low-risk tests, like glucose meters, that can be done outside a full lab.",
+606:"Empathy is understanding someone’s feelings without pity or sympathy.",
+607:"Controls are samples with known values. If they come out right, you can trust the patient results.",
+609:"Even for non-blood specimens, confirm ID with two identifiers before handing out a labeled container.",
+611:"The specimen label needs patient name, DOB, date and time, collector’s initials and source, not insurance details.",
+612:"The routine urinalysis is one of the most frequently ordered non-blood tests.",
+613:"Most urine tests use a midstream clean catch, which cuts down on contamination from skin and urethral bacteria.",
+615:"The first stream flushes bacteria from the urethra, so only the middle portion goes in the cup.",
+616:"A cup one-fourth to half full is plenty, and less likely to spill or leak.",
+617:"A urine culture grows bacteria to diagnose a UTI. The sensitivity part shows which antibiotics work.",
+619:"Bacteria multiply quickly at room temperature, so unpreserved urine is refrigerated if it can’t be processed right away.",
+622:"Collecting the first void after a night’s sleep gives the most concentrated sample.",
+623:"A 24-hour urine measures total daily output of substances like creatinine and protein to judge kidney function.",
+624:"The container is large enough for a full day’s urine and blocks light to protect sensitive analytes.",
+626:"Keep the 24-hour urine refrigerated or on ice so it stays stable during collection.",
+627:"Normal fluid intake gives a true picture of the body’s normal output.",
+629:"Fresh urine is 32–38 °C (90–100 °F). Outside that range suggests tampering or substitution.",
+631:"Federal drug testing requires at least 45 mL so it can be split for testing and confirmation.",
+632:"A postprandial urine is collected about 2 hours after a carbohydrate meal to check glucose spilling into the urine.",
+634:"Each pad changes color. Compare it to the chart at the exact time stated.",
+636:"At room temperature, bacteria break down urea into ammonia, raising urine pH.",
+638:"Specific gravity compares urine density to water, showing how concentrated it is.",
+639:"Leukocytes and nitrites (made by many bacteria) suggest a urinary tract infection.",
+640:"When the body burns fat instead of glucose (diabetes, starvation, vomiting), it makes ketones that spill into the urine.",
+641:"Bilirubin in urine points to liver disease or bile blockage, or increased RBC breakdown.",
+642:"Glucose spills into urine when blood glucose is too high, most commonly in diabetes.",
+643:"A buccal swab collects cheek cells for DNA testing, like paternity.",
+645:"Parasites and their eggs break down if refrigerated or delayed, so O&P samples go straight to the lab.",
+647:"FOBT is a simple test the patient does at home to check stool for hidden blood.",
+648:"Hidden (occult) blood in stool can be an early sign of colorectal cancer or ulcers.",
+651:"FOBT cards are kept at room temperature, away from heat and light.",
+652:"Toilet water contains chemicals and dilutes the sample, which can affect FOBT results.",
+653:"Abstaining 2–7 days gives an accurate sperm count and quality.",
+654:"Spermicides in many condoms kill sperm and would ruin the results.",
+656:"Cold slows and damages sperm. Keep semen at body temperature and deliver it fast.",
+657:"Sputum comes from deep in the lower respiratory tract (lungs, trachea, bronchi), not the mouth.",
+659:"About 1–2 teaspoons (5–10 mL) of true sputum is usually enough.",
+660:"Sputum cultures detect lower respiratory infections like TB and pneumonia.",
+661:"Saliva can be tested for hormones like cortisol, and for alcohol and drug levels.",
+662:"Throat swabs are mostly used to diagnose strep throat (group A strep).",
+663:"Wear a mask (the patient may cough) and swab both tonsils and any inflamed or white areas without touching the tongue or cheeks.",
+664:"Microbiology grows and identifies microorganisms like bacteria from blood cultures.",
+665:"Once the organism is identified, sensitivity testing shows which antibiotics will kill it.",
+668:"Pediatric patients have less blood, so one pediatric bottle with 1–3 mL is collected.",
+669:"Aerobic organisms need oxygen to grow.",
+673:"A wide area, about 2.5 inches, is cleaned so the needle passes through sterile skin.",
+676:"Touching the cleaned site puts skin bacteria back on it and can contaminate the culture.",
+678:"Different sites make it easier to tell true bacteremia (bacteria grow in both sets) from skin contamination (only one).",
+679:"Cultures come first in the order of draw. Other tubes follow on the same stick, so the patient isn’t stuck twice.",
+682:"Interpreting culture results is the provider’s job. Phlebotomists assist with collection and prep.",
+684:"Cerebrospinal fluid cushions the brain and spinal cord. Doctors collect it by lumbar puncture.",
+685:"Amniotic fluid surrounds and protects the fetus. Doctors collect it by amniocentesis.",
+686:"Without enough insulin, the body burns fat for energy and makes ketones as a by-product.",
+687:"Bilirubin is made when old RBCs are broken down and hemoglobin is processed.",
+688:"A GTT shows how well the body clears a glucose load over time. It’s used to diagnose diabetes.",
+689:"Chlorhexidine gluconate is a skin antiseptic. It’s preferred for blood cultures because it kills bacteria well."
+};
+const WHY3={
+693:"Thermolabile means affected by temperature. These specimens may need warming, chilling or freezing.",
+694:"Room temperature for specimens is about 20–25 °C. 22 °C is a common reference point.",
+695:"Normal body temperature is 37 °C (98.6 °F). Some specimens, like cold agglutinins, must stay at this temperature.",
+697:"Frozen specimens are kept at −20 °C or colder to stop breakdown.",
+698:"An ice slurry (ice plus water) surrounds the tube evenly and chills it fast.",
+700:"Blood gases, ammonia and lactic acid change quickly as cells keep working, so they’re chilled right away.",
+702:"Chilling slows cell metabolism, so a blood gas in an ice slurry stays stable for about an hour.",
+703:"Gases like O₂ and CO₂ escape and cells keep using oxygen, so a delay changes the results.",
+541:"Blood glucose meters are the most widely used point-of-care test, especially for diabetic patients.",
+705:"Cold agglutinins attack RBCs in the cold, causing a type of hemolytic anemia.",
+707:"PT is stable up to 24 hours at room temperature if uncentrifuged or centrifuged and unopened. PTT has a shorter window.",
+708:"Photosensitive means affected by light. These analytes break down when exposed.",
+709:"Foil or amber tubes block light from reaching light-sensitive analytes like bilirubin.",
+712:"Light breaks down bilirubin, so it reads falsely low.",
+713:"Spinning forces heavier cells to the bottom and leaves serum or plasma on top.",
+714:"Serum tubes need to fully clot, usually about 30 minutes, before spinning, or fibrin forms later.",
+715:"Specimens should be spun and separated within 2 hours of collection to keep results accurate.",
+716:"Separate the serum or plasma promptly, within 2 hours, so cells don’t change the results.",
+719:"Vibration and noise usually mean the load is unbalanced.",
+720:"Balance tubes by matching size and volume directly opposite each other, using a water tube if needed.",
+721:"An unbalanced rotor can break tubes, damage the centrifuge and spin specimens poorly.",
+723:"Before calling for service, check the simple things: the power switch and that it’s plugged in.",
+724:"Faulty equipment is taken out of use and reported, so it gets repaired and documented.",
+725:"Normal serum or plasma is clear and straw yellow.",
+726:"Icteric serum is dark yellow-brown from high bilirubin, often from liver disease.",
+727:"Lipemic serum is milky from fats in the blood, often because the patient didn’t fast.",
+729:"Gentle inversion mixes additives without breaking cells. The other choices all cause hemolysis.",
+730:"A needle that’s too small, or too much needle movement, damages RBCs and causes hemolysis.",
+732:"RBCs are full of potassium, so hemolysis releases it and can make potassium look dangerously high.",
+733:"Note the hemolysis so the lab knows; the specimen may need to be recollected.",
+734:"Aliquoting is pouring or pipetting part of the specimen into another labeled tube.",
+735:"Aliquot right after centrifuging, so serum or plasma separates before the cells can change it.",
+736:"Opening tubes can splash or spray, so gloves and face protection are the minimum.",
+739:"Specimens travel in sealed containers kept at the right temperature, labeled as biohazards.",
+740:"Leakproof biohazard bags contain spills and protect anyone handling the specimen.",
+741:"The specimen itself is labeled with patient name, DOB, date, time and source before bagging.",
+742:"A reference lab is a large outside lab that does specialized or high-volume testing.",
+743:"Diluents (water or saline) lower a sample’s concentration so it can be measured accurately.",
+744:"BAC is blood alcohol content, often collected for legal cases.",
+746:"Correct patient ID is the most important step. A specimen from the wrong patient is dangerous no matter how well it’s handled.",
+748:"Diurnal variation means some levels, like cortisol, rise and fall at the same time each day.",
+749:"A peak is drawn when the drug is at its highest concentration, timed after the dose.",
+751:"A trough should be drawn just before the next dose. Drawn after the dose, it reads falsely high, and the doctor might wrongly lower the dose.",
+752:"A glucose tolerance test shows how well the body handles a glucose load. It’s used to diagnose diabetes.",
+753:"Troponin rises when heart muscle is damaged, making it the key lab marker for a heart attack.",
+754:"Dilantin and Tegretol are seizure drugs with a narrow safe range, so blood levels are monitored.",
+757:"Alcohol prep can contaminate the specimen and falsely raise the blood alcohol result.",
+758:"Document the IV, and where you drew in relation to it, because IV fluid can affect results.",
+759:"These devices need special training and permission, since improper access can harm the patient.",
+765:"The chain starts with an infectious agent (pathogen) such as a bacterium or virus.",
+766:"The chain ends with a susceptible host, someone who can be infected.",
+767:"The reservoir is where the pathogen lives. In a clinic, that’s usually an infected patient.",
+769:"Portals of entry are how pathogens get in: wounds, mouth, nose, eyes and mucous membranes.",
+770:"Immunocompromised patients can’t fight infection well, so they’re the most susceptible hosts.",
+771:"Transmission is direct (touch, droplets) or indirect (fomites, air, vectors).",
+772:"Hand hygiene breaks the chain at the mode of transmission. It’s the top way to prevent infection.",
+777:"Hepatitis B can last for life and stay contagious, which makes it chronic.",
+778:"A cold comes on suddenly and resolves in days to weeks, which makes it acute.",
+779:"Herpes simplex hides dormant in nerves and flares up again, which makes it latent.",
+780:"Opportunistic infections take advantage of a weak immune system, like candida in AIDS.",
+782:"Medical asepsis (clean technique) reduces germs, as with handwashing and alcohol prep.",
+783:"Medical asepsis reduces microorganisms and their spread. Surgical asepsis eliminates them completely.",
+784:"Cleaning the site with alcohol reduces germs but doesn’t sterilize, so it’s medical asepsis.",
+785:"Surgical asepsis (sterile technique) removes all microorganisms. It’s used for surgery and invasive procedures.",
+787:"Routine phlebotomy uses medical (clean) asepsis.",
+788:"Prompt delivery keeps specimens stable and results accurate.",
+790:"The ICD-10 code is the diagnosis code. It supports the medical need for the test and insurance billing.",
+791:"The requisition goes in the separate outside pocket so it stays clean if the specimen leaks.",
+792:"A pneumatic tube system sends specimens in padded carriers through tubes to the lab.",
+795:"Chain of custody is required whenever results could be used in court: drug screens, forensic, blood alcohol, paternity.",
+796:"The record follows the specimen from the moment it’s collected until it’s disposed of.",
+797:"Every handoff is signed and dated to prove nobody tampered with it.",
+798:"The form documents the specimen’s source, collector and handlers, not insurance.",
+800:"Chain-of-custody specimens are legal evidence. Tampering would make them useless in court.",
+801:"Alcohol prep could contaminate the sample and falsely raise the blood alcohol, so use a non-alcohol antiseptic.",
+802:"Forensic specimens are collected for legal investigations, like rape kits and crime-scene or autopsy samples.",
+804:"Toxicology tests detect drugs, poisons and toxins in the body.",
+805:"The federal CCF documents every step of an employer drug test for legal defensibility.",
+806:"Collection rules, like bluing agent in the toilet and temperature checks, stop dilution and substitution.",
+808:"Athletes are tested for illegal performance boosters, including blood doping and EPO.",
+809:"Blood doping adds red cells to carry more oxygen and boost endurance.",
+810:"EPO (erythropoietin) signals the bone marrow to make more RBCs, so athletes misuse it to boost endurance.",
+811:"Newborn drug screens look for the drugs mothers commonly used: cocaine, opiates, amphetamines, methamphetamines.",
+812:"Newborn urine is collected soon after birth, within about 24 hours, while drugs are still detectable.",
+813:"Drugs in newborn urine reflect the mother’s use in the last few days before delivery.",
+814:"Neonatal abstinence syndrome is withdrawal in a newborn exposed to drugs, usually opioids, in the womb.",
+815:"An ABG measures blood pH, oxygen and carbon dioxide from an artery.",
+816:"An ABG shows how well the lungs move oxygen in and carbon dioxide out, and the body’s acid-base balance.",
+819:"Assault is a threat that causes fear of being touched, even without contact.",
+820:"Battery is touching someone without consent, like drawing blood after a refusal.",
+821:"Breach of duty is failing to perform a duty owed to the patient.",
+822:"Informed consent means the patient understands what will happen and the risks, and agrees freely.",
+823:"Confidentiality is keeping patient information private and sharing it only with those who need it.",
+826:"A fomite is a nonliving object, like a doorknob or phone, that can carry germs.",
+828:"Protozoa are single-celled parasites, like the one that causes malaria.",
+829:"Varicella is the virus that causes chickenpox. It spreads through the air.",
+831:"Tiny white mouth spots (Koplik spots) with fever and rash are classic signs of measles.",
+832:"Meningitis is inflammation or infection of the meninges, the membranes covering the brain and spinal cord.",
+834:"Scabies is caused by mites burrowing under the skin. It’s very itchy and spreads by contact.",
+835:"Lymphadenopathy is swollen lymph nodes, often a sign of infection.",
+836:"Erythema is skin redness, a sign of inflammation.",
+837:"Edema is swelling from excess fluid in tissue. Avoid drawing from edematous sites.",
+838:"Dilate means to widen or expand, as with a vein.",
+839:"Mucous membranes are moist linings, as in the mouth and digestive tract, and a portal of entry for germs.",
+840:"Antibiotics kill bacteria. They don’t work against viruses.",
+844:"Flu spreads by droplets within about 6 feet, so wear a surgical mask when near the patient.",
+845:"MRSA spreads by contact, so wear gown and gloves.",
+848:"Change the container at the fill line (about three-fourths full). Overfilled containers cause needlesticks.",
+849:"Talking about patients in public spaces like elevators breaks confidentiality under HIPAA.",
+852:"Run QC per the manufacturer, with each new lot or shipment, and whenever results seem off, before testing patients.",
+853:"The Safety Data Sheet lists a chemical’s hazards, handling, PPE and first aid.",
+854:"Any patient injury, like a fall, needs an incident report. It documents what happened and helps prevent repeats.",
+857:"Any ID mismatch means stop: don’t draw until it’s fixed. Wrong-patient specimens can be deadly.",
+859:"Rolling up a sleeve and extending the arm shows agreement through actions: implied consent.",
+860:"Patients have the right to refuse. Respect it, tell the nurse or provider, and document. Drawing anyway would be battery.",
+861:"Outpatient registration usually includes checking insurance and collecting any copay.",
+863:"A trained medical interpreter communicates accurately and protects privacy. Family members, especially children, shouldn’t interpret.",
+864:"Eating changes results like glucose and lipids. The provider decides whether to draw, and it’s documented as non-fasting.",
+866:"Asking about past fainting helps you prepare, such as having the patient lie down.",
+867:"A locking armrest keeps the patient from falling if they faint.",
+868:"Discard the first morning void (it’s from the night before), collect everything for 24 hours, and finish with the next morning’s first void.",
+869:"A shallow 15–30 degree angle enters the vein without going through it.",
+870:"3–4 inches above the site makes veins prominent, and under 1 minute prevents hemoconcentration.",
+873:"Serum tubes have clot activator, so 5 gentle inversions mix it in.",
+874:"Anticoagulant tubes are inverted 8–10 times to mix fully and prevent clotting.",
+877:"A hematoma means blood is leaking into tissue. Stop the draw and apply pressure.",
+879:"Activate the safety device right away and discard the whole unit in the sharps container. Never recap.",
+880:"Labeling at the bedside, in front of the patient, prevents mix-ups.",
+881:"The fleshy, off-center pad of the middle or ring finger has enough tissue and avoids bone and nerves.",
+882:"Puncturing deeper than 2.0 mm risks hitting the heel bone and causing osteomyelitis.",
+884:"The GTT starts with a fasting draw, then the glucose drink finished within 5 minutes, then timed draws.",
+885:"Vomiting means the glucose wasn’t absorbed, so the provider decides whether to stop or reschedule.",
+886:"During a GTT, water is OK, but eating, smoking or activity changes glucose levels.",
+888:"Alcohol prep could contaminate the sample, so legal blood alcohol draws use a non-alcohol antiseptic.",
+890:"Before POCT, confirm QC passed and supplies aren’t expired, so results can be trusted.",
+892:"Chlorhexidine is the preferred blood culture antiseptic. Let it dry fully to work.",
+894:"Most blood centers require donors to be at least 17 (16 with parental consent in some states).",
+895:"Peak and trough levels make sure a drug stays in its safe, effective range.",
+896:"Critical values are life-threatening. Report them immediately, have the receiver read them back, and document.",
+897:"The accession number is a unique ID that tracks the specimen through the lab.",
+898:"The collection date and time are required, since results depend on timing.",
+899:"A rejected specimen means a new collection. Tell the nurse or patient and arrange the redraw.",
+900:"Serum tubes need about 30 minutes to clot before spinning.",
+901:"Opening a spinning centrifuge can cause aerosols, splatter and injury. Wait for a full stop.",
+902:"Bilirubin breaks down in light, so it’s protected with foil or an amber tube.",
+903:"Ammonia rises quickly at room temperature, so it’s chilled in an ice slurry and delivered fast.",
+904:"Urine changes at room temperature (bacteria grow, pH rises), so refrigerate it if testing is delayed.",
+905:"Aliquot tubes carry the same patient information as the original so they’re never mixed up."
+};
+const WHY=Object.assign({},WHY1,WHY2,WHY3);Object.keys(WHY).forEach(k=>{if(Q[k]&&!Q[k][4])Q[k][4]=WHY[k]});
+Object.entries({
+129:"Your class values: respect for patients, service, and growth as a professional.",
+160:"PASS: Pull the pin, Aim at the base of the fire, Squeeze the handle, Sweep side to side.",
+190:"An average adult has about 5–6 liters (around 5 quarts) of blood.",
+192:"The right side has the tricuspid valve (atrium to ventricle) and the pulmonary valve (ventricle to pulmonary artery).",
+194:"The right ventricle pumps deoxygenated blood through the pulmonary artery to the lungs to pick up oxygen.",
+195:"Vessel walls have three layers: tunica intima (inner), media (middle muscle) and adventitia (outer).",
+201:"Pulmonary circulation carries deoxygenated blood to the lungs and returns oxygenated blood to the heart.",
+218:"The NFPA deals with fire safety, not blood banking. Blood banks answer to groups like the FDA and AABB.",
+269:"Your textbook says under 2. Your slides say capillary is preferred under 1 year.",
+270:"Your textbook says heel sticks under 6 months. Your slides say up to 1 year.",
+285:"Surface clots block the flow. Wipe them away and stop squeezing, since squeezing hemolyzes the sample.",
+292:"Your POCT handout’s goal for total cholesterol is under 200 mg/dL.",
+294:"Your handout lists LDL (“bad” cholesterol) under 100 mg/dL as the goal.",
+295:"Your handout lists triglycerides under 149 mg/dL as normal.",
+296:"Sodium is the main electrolyte outside cells. Your handout lists 136–146 mmol/L.",
+297:"Potassium is critical for heart rhythm. Your handout lists 3.5–4.5 mmol/L; many labs use up to 5.0.",
+298:"Chloride travels with sodium. Your handout lists 96–106 mmol/L.",
+299:"Calcium supports bones, nerves and clotting. Your handout lists 8.6–10.2 mg/dL.",
+300:"Magnesium supports muscle and nerve function. Your handout lists 1.7–2.2 mg/dL.",
+308:"Your textbook’s workaround. Your slides and national practice use chlorhexidine for iodine allergies.",
+339:"If a patient refuses, document the refusal and notify the physician or nurse. Never force the draw.",
+348:"Your textbook says room temperature; your slides say keep it warm at 36–38 °C. Either way, deliver within 1 hour.",
+351:"Your handout: culture & sensitivity urine goes in the gray preservative tube, stable 48 hours.",
+352:"Your handout: urinalysis urine goes in the yellow/tiger tube, stable 72 hours.",
+447:"Your slides say two-thirds. National guidance (and the NHA exam) uses the fill line, about three-fourths.",
+451:"Wash a needlestick right away with soap and water, then report it and get evaluated.",
+469:"In an emergency, call for help or activate the emergency response system first, then start CPR.",
+503:"Donation uses a large-bore needle (16–18 gauge) so blood flows fast without damaging cells.",
+508:"Donors generally must be at least 17 and weigh at least 110 lb.",
+550:"Warming increases blood flow to the fingers so the stick gives a good drop.",
+552:"Taking too long lets the blood start clotting, so each microtube should fill within about 2 minutes.",
+575:"A 30–35° spreader angle gives a smear of the right thickness with a feathered edge.",
+580:"Your Day 3 slides list 140–200 mg/dL. Your handout only says under 200.",
+581:"White cells normally run about 4,400–11,000 per mm³ (4.4–11 thousand).",
+582:"Men run higher than women. Your slides list 13–17.5 g/dL for men.",
+583:"Your slides list 11.5–15.5 g/dL for women.",
+635:"Your slides say 5.5–8.0. Many national references use 4.5–8.0.",
+666:"An adult set is one aerobic plus one anaerobic bottle, or two yellow SPS tubes.",
+671:"Bottle tops aren’t sterile, so they’re cleaned with 70% alcohol first and left to dry.",
+672:"A 1-minute back-and-forth scrub with alcohol removes skin oils and surface bacteria before the second antiseptic.",
+677:"Your slides: if no time is given, wait 15 minutes between culture sets.",
+680:"Your slides: watch the site up to 10 seconds after releasing pressure to make sure bleeding has stopped.",
+690:"Infants who aren’t potty-trained use an adhesive plastic urine collection bag.",
+711:"Your slides list bilirubin, folate and vitamin B2 as light-sensitive.",
+718:"Per your slides, serum and plasma shouldn’t sit at room temperature longer than 8 hours before testing.",
+738:"Specimens ship in watertight primary and secondary containers, absorbent material and strong outer packaging, never a plain envelope.",
+745:"About 70–80% of patient care decisions rely on lab results.",
+760:"Pyruvate breaks down fast, so it’s collected in gray, iced and delivered STAT.",
+761:"Cryoglobulins precipitate in the cold, so the sample stays warm at body temperature and goes STAT.",
+762:"The gel in an SST can interfere with progesterone testing.",
+763:"Catecholamines break down quickly, so they’re drawn in lavender and chilled.",
+793:"Your slides define an automated carrier as a courier with a vehicle. Elsewhere it usually means a robotic track system.",
+794:"Your slides list hand delivery, pneumatic tube and automated carrier.",
+807:"Workplace testing meets regulations, supports a drug-free policy, and improves safety. It has nothing to do with pay.",
+818:"Blood gases are chilled in an ice slurry so cells don’t keep changing the O₂ and CO₂ levels."
+}).forEach(([k,v])=>{if(Q[k]&&!Q[k][4])Q[k][4]=v});
+/* ---------- Realistic distractors for national practice (ids unchanged) ---------- */
+Object.entries({
+163:[null,["Follow-up after exposure to HBV or HIV","Annual TB testing for all patients","Paid time off after every exposure","Free hepatitis C vaccination"]],
+239:[null,["Immediately","As soon as convenient","Within 1 hour","Within 24 hours"]],
+266:[null,["Fasting and/or holding medication","Drinking extra water and exercising","Eating a high-fat meal","Resting 2 hours before the draw"]],
+347:[null,["Cold (cooler or refrigerator)","At body temperature","Frozen solid","At room temperature on the counter"]],
+350:[null,["First morning, deep cough, sterile cup","After a meal, from saliva","Any time, with a throat swab","Evening, into a nonsterile cup"]],
+362:[null,["The signature of everyone who handled the specimen","Only the collector’s signature","Only the patient’s name and DOB","Only the lab’s receiving time"]],
+577:[null,["The values used to call a result normal or abnormal","A result that must be reported immediately","The lowest value an instrument can measure","The range of control values for QC"]],
+586:[null,["Repeat the controls, check expiration, and don’t test patients until they pass","Test patients and note the QC failure","Adjust the acceptable range","Run patients with a new strip lot only"]],
+587:[null,["Time, date, control results and the meter’s serial number","Patient names and results","Only the lot number","The strip price and supplier"]],
+588:[null,["At room temperature, dry, container closed","Refrigerated in an open vial","In the freezer","Near a heater to stay dry"]],
+589:[null,["An approved disinfectant or alcohol wipe","Tap water only","Bleach poured into the strip port","Nothing; it’s single-use"]],
+603:[null,["Only for errors","At every step","For loading samples only","Never"]],
+609:[null,["Verify them with two identifiers","Check their room number","Label the lid","Ask only their first name"]],
+619:[null,["Refrigerate it","Freeze it","Leave it at room temperature","Add bleach to preserve it"]],
+627:[null,["A normal amount of fluid","No fluid","Several liters of extra water","Only sports drinks"]],
+634:[null,["Matching pad colors to the chart at the timed reading","Spinning the urine first","Viewing it under a microscope","Reading it after an hour"]],
+661:[null,["Hormone, alcohol and drug levels","Blood type","Clotting factors","Bacteria in the blood"]],
+663:[null,["Wear a mask and swab both tonsils and inflamed areas","Swab only the inside of the cheek","Swab only the tongue","Swab the nostrils"]],
+733:[null,["Note it on the requisition and notify per policy","Shake the tube to remix","Add saline to dilute it","Pour off the red serum"]],
+739:[null,["An enclosed container with ice packs and a biohazard label","An open tray in the car","A paper bag","A plastic bag with no label"]],
+741:[null,["Full name, DOB, date, time, and source","Room number and test name","Patient’s first name and doctor","Accession number only"]],
+758:[null,["The presence of an IV","The patient’s blood type","The color of every tube","The patient’s home medications list"]],
+767:[null,["The patient","The sharps container","The specimen label","The tourniquet"]],
+783:[null,["Reduce microorganisms and prevent spread","Eliminate all microorganisms","Kill only viruses","Sterilize all equipment"]],
+791:[null,["In the outside pocket","Inside with the tube","Taped to the lid","Wrapped around the tube"]],
+801:[null,["Don’t clean the site with alcohol","Clean twice with 70% alcohol","Use an alcohol-based hand sanitizer","Skip site cleaning"]],
+820:[null,["Intentional touching without consent","Threatening to touch someone","Sharing results without permission","Failing to perform a duty"]],
+848:[null,["About three-fourths full or at the fill line","Completely full","Half full","Once a week, no matter how full"]],
+850:[null,["Only as needed to do their job","Whenever a coworker asks","For any patient in the facility","Only after the patient is discharged"]],
+854:[null,["Complete an incident report","Document only if the patient complains","Tell the family and skip the report","Report it only if there’s an injury"]],
+857:[null,["Don’t draw until the discrepancy is resolved","Draw and fix it later","Use the requisition’s information","Use the patient’s verbal answer only"]],
+866:[null,["“Have you ever fainted during a blood draw?”","“Who is your insurance carrier?”","“How did you hear about our lab?”","“Do you prefer morning appointments?”"]],
+879:[null,["Activate the safety device and discard it in the sharps container","Recap it with two hands","Set it on the tray to discard later","Remove the needle from the holder by hand"]],
+885:[null,["Notify the provider; the test may need to stop","Keep going on schedule","Give a second glucose drink","Restart the timing from zero"]],
+886:[null,["Drink water but not eat or smoke","Eat a light snack","Smoke between draws","Leave and come back for each draw"]],
+890:[null,["Check that controls passed and supplies aren’t expired","Calibrate only once a year","Use strips from an opened, unlabeled vial","Skip QC if the last patient was normal"]],
+898:[null,["Collection date and time","The patient’s employer","The tube manufacturer","The phlebotomist’s home phone"]],
+899:[null,["Notify the nurse or patient, explain, and arrange a recollection","Send the same tube again","Relabel it as a new specimen","Report the result with a comment"]]
+}).forEach(([k,[t,o]])=>{if(t)Q[k][2]=t;Q[k][3]=o});
+/* ---------- National bank expansion: Patient Preparation ---------- */
+[
+[9,"P","An inpatient has no ID band on. You:",["Have the nurse place an ID band before drawing","Draw after asking the patient’s name","Use the name on the door","Ask a family member to confirm and draw"],"Inpatients must be identified by their ID band plus stating identifiers. No band, no draw until nursing applies one."],
+[9,"P","An unconscious patient in the ER has no name yet. The specimen is labeled:",["With the temporary ID or alias number assigned by the hospital","“Unknown” with no number","With the room number","After the patient wakes up"],"Unidentified patients get a temporary ID (often an alias plus number) that links to their permanent record later."],
+[9,"P","The best way to confirm a patient’s identity is to ask:",["“Please state your full name and date of birth.”","“Are you John Smith?”","“Is this room 12?”","“Is your birthday in May?”"],"Open-ended questions make the patient give the information. Yes/no questions invite a confused patient to just agree."],
+[9,"P","Two inpatients on the same unit have very similar names. You should:",["Check two identifiers against the ID band and requisition carefully","Use the room number to tell them apart","Ask the nurse which one is which and draw","Use only the medical record number"],"Look-alike names are a classic ID error, so match full name plus DOB or MRN on the band and requisition for each patient."],
+[9,"P","A patient’s ID band says “Mary Jones” but the requisition says “Marie Jones,” same DOB. You:",["Don’t draw; have the discrepancy fixed first","Draw since the DOB matches","Correct the requisition yourself","Draw and write a note"],"Any mismatch between band and requisition means stop until it’s resolved."],
+[9,"P","A newborn is identified using:",["The ID band, often with the mother’s name and the baby’s medical record number","The bassinet card only","Asking the mother which baby is hers","The baby’s weight"],"Newborns can’t state identifiers, so the band with mother’s name and the baby’s MRN is checked against the requisition."],
+[9,"P","Which is required on a test requisition?",["Patient name, DOB, ordering provider, tests ordered and date","The patient’s employer","The patient’s height","The collector’s home address"],"Requisitions identify the patient, the ordering provider and the tests, plus date and often a diagnosis code."],
+[9,"P","A requisition has no ordering provider listed. You:",["Get the order clarified before drawing","Draw and leave the field blank","Put your supervisor’s name","Ask the patient who their doctor is and write it in"],"Every test needs a valid order from an authorized provider. Get it clarified before collecting."],
+[9,"P","The requisition lists a test you don’t recognize. You:",["Check the lab manual or call the lab before drawing","Guess the tube color","Skip that test","Draw extra tubes of every color"],"The lab manual or test directory tells you the right tube, volume and handling."],
+[9,"P","A patient is asleep when you arrive for a routine draw. You:",["Gently wake them, identify them, and explain before drawing","Draw without waking them","Leave and never come back","Ask the roommate to confirm their name"],"Never draw a sleeping patient. Wake them gently so they can be identified and give consent."],
+[9,"P","A physician is examining the patient when you arrive for a routine draw. You:",["Come back later or ask the nurse, unless it’s STAT","Interrupt and draw right away","Draw while the physician works","Leave without telling anyone"],"Routine draws wait. For STAT or timed draws, politely ask whether you can collect."],
+[9,"P","A patient’s visitors are in the room. You:",["Politely ask if they’d like to step out during the draw","Draw in front of them without asking","Ask them to hold the patient’s arm","Skip the draw"],"Offering privacy respects the patient. Some patients want family to stay, which is fine."],
+[9,"P","A patient is in the bathroom when you arrive. You:",["Wait or return shortly","Knock and draw in the bathroom","Mark the draw as refused","Draw from the patient in the hallway"],"Give the patient privacy and return when they’re available, noting any timing issues."],
+[9,"P","Which is an example of informed consent?",["The patient understands the procedure and its risks and agrees","The patient is asleep","The patient silently looks away","A family member nods"],"Informed consent requires understanding the procedure and risks and agreeing voluntarily."],
+[9,"P","Expressed consent is:",["Given verbally or in writing","Shown only by actions","Assumed in emergencies","Never needed"],"Expressed consent is clearly stated, out loud or in writing. Implied consent is shown by actions."],
+[9,"P","In a life-threatening emergency with an unconscious patient, treatment proceeds under:",["Implied consent","Written consent from a coworker","No consent ever","Consent from the phlebotomist"],"The law assumes a reasonable person would agree to emergency care, so consent is implied."],
+[9,"P","An emancipated minor:",["Can give their own consent","Always needs a parent’s signature","Can’t have blood drawn","Needs a court order for every test"],"Emancipated minors are legally treated as adults for medical consent."],
+[9,"P","A competent adult patient withdraws consent in the middle of the draw. You:",["Stop, remove the needle, and notify the nurse","Finish quickly","Hold the arm still and continue","Ask a coworker to help restrain them"],"Patients may withdraw consent at any time. Continuing would be battery."],
+[9,"P","Before registering an outpatient, you verify:",["Demographics and insurance information","Their employer’s policies","Their political views","Their weight only"],"Registration confirms name, DOB, address and insurance for correct records and billing."],
+[9,"P","A copayment is:",["A fixed amount the patient pays for a service","The total cost of the test","The provider’s salary","A refund from insurance"],"A copay is the patient’s set share, usually collected at registration."],
+[9,"P","An Advance Beneficiary Notice (ABN) is used when:",["Medicare may not cover a test","A patient is under 18","A specimen is hemolyzed","A test is STAT"],"The ABN tells a Medicare patient ahead of time they may owe for a test that might not be covered."],
+[9,"P","At first registration, patients receive the facility’s:",["Notice of Privacy Practices","Lab procedure manual","Exposure control plan","QC log"],"HIPAA requires giving patients a Notice of Privacy Practices explaining how their information is used."],
+[9,"P","A patient asks why you’re drawing so many tubes. You:",["Explain that the provider ordered several tests needing different tubes","Tell them their diagnosis","Say it’s none of their business","Draw fewer tubes"],"Explain the procedure in plain terms. Diagnoses and results are for the provider to discuss."],
+[9,"P","Which question screens for a bleeding risk before a draw?",["“Do you take blood thinners?”","“Do you exercise?”","“What did you eat last week?”","“Are you right-handed?”"],"Anticoagulants like warfarin or heparin mean longer pressure afterward."],
+[9,"P","Which question checks for an allergy that affects a draw?",["“Are you allergic to latex, adhesive or antiseptics?”","“Do you have seasonal allergies?”","“Are you allergic to cats?”","“Do you like bandages?”"],"Latex, adhesive and antiseptic allergies change your supplies."],
+[9,"P","A patient says they get dizzy during blood draws. You:",["Have them lie down for the draw","Have them stand","Draw quickly while seated without armrests","Refuse the draw"],"Drawing a patient lying down prevents falls and injury if they faint."],
+[9,"P","Outpatients should never have blood drawn while:",["Standing","Seated in a phlebotomy chair","Lying on a bed","Reclined"],"A standing patient could fall and be injured if they faint."],
+[9,"P","For an inpatient draw, after you finish you should:",["Return the bed rails and bed height to how you found them","Leave the rails down","Leave the bed raised","Take the call button"],"Restore the bed rails and position for safety, and keep the call light within reach."],
+[9,"P","The preferred site for routine venipuncture is the:",["Antecubital fossa","Wrist palm side","Ankle","Inner thigh"],"The antecubital area has large, anchored veins (median cubital first) and is the standard site."],
+[9,"P","Why is the median cubital vein the first choice?",["It’s large, well-anchored, and away from major nerves and arteries","It’s the smallest vein","It has the most valves","It’s on the back of the hand"],"It’s the easiest to access and has the least risk of nerve or artery injury."],
+[9,"P","Why is the basilic vein the last choice in the antecubital area?",["It’s near the brachial artery and median nerve","It’s too large","It has no blood","It’s on the thumb side"],"The basilic runs near the brachial artery and median nerve, raising injury risk."],
+[9,"P","Which site should you avoid?",["An arm with an IV running","The median cubital vein","The non-dominant arm","The cephalic vein"],"IV fluid contaminates specimens. Use the other arm or below the IV per policy."],
+[9,"P","A patient has a large hematoma in the left antecubital area. You:",["Choose another site, below the hematoma or the other arm","Draw through the hematoma","Apply ice and draw through it","Draw above it in the same vein"],"Blood from a hematoma is contaminated with tissue fluid and old blood, and the area hurts."],
+[9,"P","Why avoid drawing from an edematous (swollen) arm?",["Tissue fluid contaminates the sample and veins are hard to find","It’s faster","Edema prevents hemolysis","It improves results"],"Edema dilutes the specimen with tissue fluid and makes veins hard to feel."],
+[9,"P","Why avoid scarred or burned areas?",["Veins are hard to palpate and infection risk is higher","They bleed too much","They’re too warm","They make the patient faint"],"Scar tissue makes veins hard to feel and enter, and burns are prone to infection."],
+[9,"P","A patient had bilateral mastectomies. You should:",["Get the provider’s permission before drawing from either arm","Draw from either arm without asking","Draw from the hand only","Refuse the draw"],"With both sides affected, the provider decides which site to use."],
+[9,"P","A dialysis patient has a fistula in the left arm. You:",["Use the right arm; never draw from or apply a tourniquet on the fistula arm","Draw from the fistula","Apply the tourniquet on the left","Use the left hand"],"The fistula arm is protected to keep the dialysis access working."],
+[9,"P","Hand veins are a good alternative when:",["Antecubital veins are unavailable, using a butterfly","The patient prefers no tourniquet","You need a large volume quickly","The patient has a hand IV"],"Hand veins are smaller and more painful, so they’re a second choice, usually with a butterfly."],
+[9,"P","Why not draw from the palm side of the wrist?",["Nerves and tendons are close to the surface","There are no veins there","It bleeds too much","It’s too easy"],"The inner wrist has nerves and tendons near the surface, so it’s avoided."],
+[9,"P","To help find a vein, you can:",["Apply a warm compress or have the patient lower the arm","Slap the arm hard","Have the patient pump the fist for 2 minutes","Tie the tourniquet for 3 minutes"],"Warming and gravity help veins fill. Vigorous pumping and long tourniquet time change results."],
+[9,"P","When palpating, a vein feels:",["Soft and bouncy, with no pulse","Hard and pulsing","Like a cord with a pulse","Rigid and rolling"],"A vein feels spongy and bounces back. A pulse means an artery."],
+[9,"P","A patient is very anxious about needles. The best approach is to:",["Stay calm, explain each step, and have them lie down if needed","Tell them it won’t hurt at all","Hurry before they notice","Ask them to watch the needle"],"Honest, calm explanations build trust, and lying down helps if they might faint."],
+[9,"P","Which statement to a patient is most appropriate?",["“You’ll feel a small pinch.”","“This won’t hurt at all.”","“This is going to hurt a lot.”","“Don’t be a baby.”"],"Be honest but reassuring. Promising no pain damages trust."],
+[9,"P","A Deaf patient arrives. The best way to communicate is:",["Use a qualified sign-language interpreter or written instructions","Shout slowly","Talk to their companion only","Skip the explanation"],"Use the patient’s preferred method, such as an interpreter or writing, and face them."],
+[9,"P","A patient from a different culture prefers a female phlebotomist. You:",["Respect the request if possible","Refuse to accommodate","Draw anyway","Tell them it’s not allowed"],"Cultural sensitivity means honoring reasonable requests whenever possible."],
+[9,"P","For a pediatric draw, a parent wants to hold the child. You:",["Show the parent how to hold the child securely","Ask the parent to leave","Let the child sit alone","Restrain the child with tape"],"A parent can comfort the child and keep them still with the right hold."],
+[9,"P","An older adult is hard of hearing. You:",["Face them, speak clearly and lower your pitch","Shout from behind","Talk to the caregiver only","Use complex medical terms"],"Face the patient so they can read lips, and speak clearly without shouting."],
+[9,"P","A patient in a wheelchair needs a draw. You:",["Lock the wheels and draw from the chair if appropriate","Have them stand","Leave the wheels unlocked","Lift them onto a table alone"],"Lock the wheels so the chair can’t move if the patient faints."],
+[9,"P","A patient becomes combative and refuses. You:",["Stop, step back, and get help from the nurse","Restrain them yourself","Draw quickly","Argue with them"],"Safety first. Never restrain on your own; involve nursing or security per policy."],
+[9,"P","Basal state means the patient has:",["Fasted and rested, as after a night’s sleep","Just exercised","Just eaten a meal","Been awake 24 hours"],"Basal state (early morning, fasting, rested) gives the most consistent results for reference ranges."],
+[9,"P","Exercise before a draw can raise:",["CK, lactate and potassium","Fasting glucose only","Bilirubin only","Nothing"],"Muscle activity releases CK, potassium and lactate into the blood."],
+[9,"P","Which can raise blood glucose and lipids?",["Eating before a fasting test","Drinking water","Sleeping 8 hours","Sitting quietly"],"Food raises glucose and triglycerides, which is why fasting is required."],
+[9,"P","Smoking before a draw can affect:",["Cortisol, glucose and some hormone levels","Blood type","The tube color","Nothing"],"Nicotine raises stress hormones and glucose, so patients may be asked not to smoke first."],
+[9,"P","A timed draw is ordered for 10:00. You arrive at 10:30. You:",["Draw, document the actual collection time, and follow policy","Write 10:00 as the time","Skip the draw","Wait until tomorrow"],"Always record the actual collection time. Timing affects how results are read."],
+[9,"P","Before a fasting draw, “fasting” usually means:",["No food or drinks except water for 8–12 hours","No water for 24 hours","Only coffee allowed","Skipping lunch only"],"Water is allowed (it helps veins), but food and other drinks are not for 8–12 hours."],
+[9,"P","You explain a clean-catch urine. First, the patient should:",["Wash their hands","Start collecting immediately","Fill the cup completely","Touch the inside of the cup"],"Hand washing comes first, then cleaning, then midstream collection without touching the inside of the cup."],
+[9,"P","For a clean catch, patients are told not to:",["Touch the inside of the cup or lid","Clean the area first","Collect midstream","Close the lid tightly"],"Touching the inside contaminates the sterile container."],
+[9,"P","Instructions for a stool sample include:",["Don’t let urine or toilet water mix with the stool","Collect from the toilet bowl water","Refrigerate O&P samples","Add water to the container"],"Urine and toilet water can kill organisms or dilute results."],
+[9,"P","Sputum collection instructions include:",["Rinse the mouth with water first, then cough deeply","Spit saliva into the cup","Collect after brushing with toothpaste","Collect from the nose"],"Rinsing reduces mouth bacteria; a deep cough brings up true sputum."],
+[9,"P","A patient asks you what their potassium result means. You:",["Refer them to their provider","Interpret the result","Tell them it’s probably fine","Look it up and explain"],"Only the provider interprets and discusses results."],
+[9,"P","A coworker asks you about a celebrity patient’s results. You:",["Decline; they have no need to know","Share since they work there","Share only the diagnosis","Show them the chart"],"HIPAA limits access to those who need it for their job."],
+[9,"P","You must leave patient paperwork on a counter for a moment. You:",["Turn it face down or secure it","Leave it face up","Ask another patient to watch it","Post it on the wall"],"Protect PHI from public view at all times."],
+[9,"P","A patient arrives with a lab order but no photo ID. Per most outpatient policies, you:",["Follow policy, usually verifying with other identifiers or asking for ID","Draw without verifying anything","Send them home always","Use the name on the order"],"Policies vary, but you must positively identify the patient before drawing."],
+[9,"P","Which action shows professionalism?",["Introducing yourself and your role","Chewing gum during a draw","Discussing your weekend with the patient","Using your phone while drawing"],"Introduce yourself, explain your role and stay focused on the patient."],
+[9,"P","A patient speaks Spanish, and you don’t. Which is best?",["Use the facility’s interpreter service","Use the patient’s 8-year-old child","Use hand gestures only","Skip consent"],"Qualified interpreters ensure accurate, confidential communication."],
+[9,"P","Which position is correct for a seated outpatient draw?",["Arm extended downward, resting firmly on the armrest","Arm raised above the shoulder","Elbow bent at 90°","Arm hanging without support"],"A slightly downward, supported arm helps veins fill and prevents reflux."],
+[9,"P","A bedridden patient’s arm should be:",["Supported on the bed or a pillow, extended","Hanging off the bed","Raised over their head","Bent across the chest"],"Support keeps the arm steady and veins accessible."],
+[9,"P","Why might you ask a patient about recent IV contrast or medications?",["They can interfere with some test results","For billing","For HIPAA","To choose a tube color"],"Some meds and contrast agents interfere with lab tests. Note them per policy."],
+[9,"P","A patient wearing a sling on one arm needs a draw. You:",["Use the other arm unless told otherwise","Remove the sling and draw","Draw from the sling arm’s hand","Refuse"],"Avoid an injured arm. Use the uninjured side."],
+[9,"P","A patient refuses because they’re afraid. Your first step is to:",["Listen and explain the purpose and process again","Tell them it’s required","Call security","Draw while they’re distracted"],"Often fear can be eased by explanation, but respect a final refusal."],
+[9,"P","Which is a cultural sensitivity best practice?",["Ask about and respect the patient’s preferences","Assume all patients have the same beliefs","Avoid eye contact with everyone","Use slang"],"Don’t assume. Ask and respect individual preferences."],
+[9,"P","A geriatric patient is confused about the date. For ID you:",["Verify the ID band and confirm with the nurse if needed","Skip identification","Use the room number","Ask another patient"],"A confused patient may answer wrong. Use the ID band and nursing help, and document."],
+[9,"P","Patient-specific test requirements, like fasting or timing, are found in:",["The test directory or lab manual","The patient’s insurance card","The SDS","The fire plan"],"The lab’s test directory lists prep, tube type, volume and handling for each test."],
+[9,"P","A patient took their morning medication before a trough draw. You:",["Notify the nurse or provider and document","Draw and say nothing","Change the label time","Draw a peak instead"],"Timing errors change drug levels, so the provider needs to know."],
+[9,"P","Which statement best explains a fasting requirement to a patient?",["“Food can change your test results, so don’t eat for 8–12 hours. Water is fine.”","“Don’t eat or drink anything, even water, for a day.”","“Eat a big breakfast first.”","“It doesn’t matter what you eat.”"],"Give clear, accurate prep in plain language."],
+[9,"P","Before drawing a patient in isolation, you first:",["Read the isolation sign and put on the required PPE","Enter, then decide on PPE","Skip PPE if it’s quick","Ask the patient to come to the hall"],"Isolation signs tell you which PPE to put on before entering."],
+[9,"P","A patient has an allergy to chlorhexidine. You:",["Use an alternative antiseptic per policy","Use chlorhexidine anyway","Skip cleaning","Use bleach"],"Choose an approved alternative antiseptic, like 70% alcohol or iodine, per policy."],
+[9,"P","A patient requests that you not draw from the left arm. You:",["Respect the request and use another site","Insist on the left arm","Refuse the draw","Draw quickly from the left"],"Respect patient preferences when another safe site is available."],
+[9,"P","A child asks, “Will it hurt?” The best answer is:",["“It may pinch for a moment, and then it’s over.”","“No, not at all.”","“Yes, it will hurt a lot.”","“Stop asking questions.”"],"Honest, age-appropriate answers build trust."],
+[9,"P","Which tool helps patients with low literacy understand instructions?",["Simple words, pictures and teach-back","Medical jargon","Long written forms","Talking faster"],"Plain language, visuals and having the patient repeat back (teach-back) confirm understanding."],
+[9,"P","A requisition is marked STAT and another is routine. You:",["Collect the STAT first","Collect the routine first","Collect them together tomorrow","Collect whichever is closer"],"STAT orders are collected and delivered first."],
+[9,"P","“ASAP” on an order means:",["Collect as soon as possible, after STATs","Collect immediately before STATs","Collect tomorrow","Collect fasting"],"ASAP is urgent but comes after STAT."],
+[9,"P","A patient tells you they have a port and asks you to use it. You:",["Explain that ports are accessed by trained nurses, and use a peripheral vein","Access the port yourself","Refuse the draw","Draw from the port with a butterfly"],"Central lines and ports need specially trained staff."],
+[9,"P","Teach-back means:",["Asking the patient to repeat instructions in their own words","Teaching another phlebotomist","Reading the instructions twice","Giving written instructions only"],"Teach-back confirms the patient actually understood."],
+[9,"P","Which is an example of nonverbal communication that builds trust?",["Eye contact and a calm posture","Crossing your arms","Looking at your phone","Turning your back"],"Open, attentive body language reassures patients."],
+[9,"P","A patient is crying after a difficult diagnosis. You:",["Acknowledge their feelings and proceed with compassion","Tell them to stop crying","Skip the draw","Discuss the diagnosis"],"Show empathy while staying within your role."],
+[9,"P","A patient’s requisition says “fasting,” but they drank black coffee. You:",["Notify the provider; coffee can affect results","Mark it fasting","Draw without noting it","Send them home without telling anyone"],"Coffee isn’t water. Let the provider decide and document."],
+[9,"P","A patient has had a stroke with right-side weakness. You:",["Prefer the left arm, per policy","Always use the right arm","Draw from the leg","Skip the draw"],"Affected limbs may have poor circulation and sensation. Use the unaffected side when possible."],
+[9,"P","Which is a correct way to address a new adult patient?",["Mr. or Ms. with their last name","“Sweetie”","Their first name without asking","“Buddy”"],"Use formal address unless the patient invites otherwise."]
+].forEach(q=>Q.push(q));
+/* ---------- National bank expansion: Routine Blood Collections ---------- */
+[
+[9,"R","The most common needle gauge for routine adult venipuncture is:",["21 gauge","16 gauge","25 gauge","18 gauge"],"21 gauge balances flow and comfort. 22–23 gauge suits small veins."],
+[9,"R","As the needle gauge number gets larger, the needle bore gets:",["Smaller","Larger","Longer","Sharper"],"Gauge is inverse: a 23-gauge needle is thinner than a 21-gauge."],
+[9,"R","A butterfly (winged infusion set) is commonly:",["23 gauge, for small or fragile veins","16 gauge, for donation","30 gauge, for insulin","18 gauge, for routine draws"],"Butterflies are usually 21–23 gauge for hand veins, children and fragile veins."],
+[9,"R","Per OSHA, a tube holder is:",["Discarded with the needle attached after one use","Reused after rinsing","Reused if not visibly bloody","Washed in bleach and reused"],"OSHA requires the holder and needle to be discarded together as a unit."],
+[9,"R","Before using a tube, you check:",["The expiration date","The tube’s weight","The cap’s brand","Nothing"],"Expired tubes may lose vacuum or have degraded additives."],
+[9,"R","A tube with no vacuum will:",["Not fill with blood","Fill faster","Clot instantly","Hemolyze the sample"],"The vacuum pulls blood in. A lost-vacuum tube won’t fill, so use a new one."],
+[9,"R","The light blue sodium citrate tube must be:",["Filled completely to keep the 9:1 blood-to-additive ratio","Filled halfway","Filled with any amount","Shaken vigorously"],"Underfilling gives too much citrate and falsely prolongs clotting times."],
+[9,"R","An underfilled light blue tube is usually:",["Rejected","Accepted","Topped off with saline","Mixed with another tube"],"The 9:1 ratio is critical for coagulation results."],
+[9,"R","A red-top glass tube contains:",["No additive","EDTA","Sodium citrate","Heparin"],"Glass red tops have no additive. Plastic red tops contain a clot activator."],
+[9,"R","A gold or tiger-top SST contains:",["Clot activator and separator gel","EDTA","Sodium fluoride","Sodium citrate"],"SST clot activator speeds clotting, and gel separates serum during spinning."],
+[9,"R","A light green PST tube contains:",["Lithium heparin and separator gel","EDTA","Sodium citrate","No additive"],"PST gives heparinized plasma with a gel barrier, common for STAT chemistry."],
+[9,"R","Lavender tubes contain:",["K2 EDTA","Sodium heparin","Sodium fluoride","Sodium citrate"],"EDTA preserves cell shape for the CBC and hematology."],
+[9,"R","Pink-top EDTA tubes are used for:",["Blood bank (type and crossmatch)","Glucose","Coagulation","Lead only"],"Pink tops are EDTA tubes labeled for blood bank use."],
+[9,"R","Gray-top tubes contain:",["Sodium fluoride and potassium oxalate","Lithium heparin","Sodium citrate","EDTA only"],"Fluoride stops glycolysis to preserve glucose, and oxalate is the anticoagulant."],
+[9,"R","Royal blue tubes are used for:",["Trace elements and toxicology","CBC","PT","Blood bank"],"Royal blue tubes are specially cleaned to avoid trace metal contamination."],
+[9,"R","Tan-top tubes are used for:",["Lead testing","Glucose","Coagulation","Blood cultures"],"Tan tops are certified lead-free for blood lead levels."],
+[9,"R","Yellow ACD tubes are used for:",["DNA, paternity and HLA testing","Glucose","Chemistry panels","Blood cultures"],"ACD preserves cells for DNA, HLA and paternity tests. Yellow SPS is for cultures."],
+[9,"R","Which tube is used for a CBC?",["Lavender","Light blue","Gray","Red"],"CBCs need EDTA whole blood, which keeps cell shape."],
+[9,"R","Which tube is used for PT/INR?",["Light blue","Lavender","Gold","Green"],"Sodium citrate preserves clotting factors for coagulation tests."],
+[9,"R","Which tube is used for a basic metabolic panel?",["Gold SST or light green PST","Lavender","Light blue","Pink"],"Chemistry panels use serum (SST) or heparin plasma (PST)."],
+[9,"R","Why must EDTA be drawn after the green heparin tube?",["EDTA carryover would falsely raise potassium and lower calcium","EDTA clots blood","Heparin damages EDTA","It doesn’t matter"],"K2EDTA contains potassium and binds calcium, so carryover ruins chemistry results."],
+[9,"R","A tourniquet left on longer than 1 minute can cause:",["Hemoconcentration","Hemolysis only","Lipemia","Hypoglycemia"],"Stasis concentrates cells and large molecules, raising protein, potassium and others."],
+[9,"R","If you must reapply the tourniquet after it’s been on 1 minute, wait:",["About 2 minutes","10 seconds","30 minutes","No wait is needed"],"Waiting lets blood flow return to normal before reapplying."],
+[9,"R","The standard skin antiseptic for routine venipuncture is:",["70% isopropyl alcohol","Povidone-iodine","Bleach","Hydrogen peroxide"],"70% isopropyl alcohol is used for routine draws, cleaned and left to dry."],
+[9,"R","Clean the venipuncture site:",["With friction from the center outward, then let it air dry","With a single wipe and draw immediately","By blowing it dry","By wiping it with dry gauze"],"Friction removes bacteria, and air drying finishes the antiseptic action and prevents stinging and hemolysis."],
+[9,"R","To anchor the vein, place your thumb:",["1–2 inches below the site and pull the skin taut","Directly on the site","Above the site","On the tourniquet"],"Anchoring below keeps the vein from rolling without contaminating the site."],
+[9,"R","The needle is inserted with the bevel:",["Facing up","Facing down","Facing sideways","Either way"],"Bevel up gives the smoothest, least painful entry."],
+[9,"R","Hand veins are entered at about:",["10–15 degrees","45 degrees","90 degrees","30–45 degrees"],"Hand veins are shallow, so a lower angle prevents going through them."],
+[9,"R","Bright red, pulsing blood filling the tube suggests:",["An arterial puncture","Normal venous flow","Hemolysis","Lipemia"],"Arterial blood is bright red and pulses. Stop, remove the needle and hold pressure at least 5 minutes."],
+[9,"R","After an accidental arterial puncture, apply pressure for at least:",["5 minutes, and notify the nurse","30 seconds","1 hour","No pressure is needed"],"Arteries are under pressure and bleed more, so hold firm pressure 5+ minutes and report it."],
+[9,"R","The tube is filling slowly, and the needle may be against the vein wall. You:",["Gently rotate or adjust the needle slightly","Probe side to side","Pull the needle out and stab again","Push the tube harder"],"A small adjustment can free the bevel. Probing causes injury."],
+[9,"R","Why is probing for a vein not allowed?",["It can injure nerves and cause pain and hematoma","It wastes tubes","It’s too slow","It contaminates the tube"],"Blind probing can damage nerves and tissue."],
+[9,"R","How many venipuncture attempts are generally allowed before getting help?",["Two","One","Four","Unlimited"],"After two unsuccessful attempts, another phlebotomist should try."],
+[9,"R","The patient starts to faint during the draw. Your first action is to:",["Release the tourniquet, remove the needle and apply pressure","Finish filling the tubes","Leave to get help","Give them water"],"Stop the draw first so the needle can’t injure the patient, then support and protect them."],
+[9,"R","A patient has a seizure during the draw. You:",["Remove the needle, protect them from injury, and call for help","Restrain their arms","Put something in their mouth","Continue the draw"],"Remove the needle, keep them from getting hurt, and don’t restrain them or put anything in their mouth."],
+[9,"R","A patient becomes nauseated during the draw. You:",["Stop, give them an emesis basin, have them breathe slowly, and notify the nurse","Ignore it","Give them food","Finish quickly without speaking"],"Make the patient comfortable, keep a basin ready, and watch for fainting."],
+[9,"R","Small red spots appear below the tourniquet. These are:",["Petechiae; watch for prolonged bleeding","A latex allergy","A hematoma","Normal sweat"],"Petechiae can mean a clotting or platelet problem, so check the site carefully afterward."],
+[9,"R","A patient on warfarin keeps bleeding after the draw. You:",["Hold pressure longer until it stops, and notify the nurse if it doesn’t","Apply a bandage and leave","Tell them to hold it at home","Apply a tourniquet"],"Anticoagulants prolong bleeding. Never leave a bleeding patient."],
+[9,"R","Hemoconcentration can be caused by:",["Prolonged tourniquet time or vigorous fist pumping","Gentle inversion","Correct needle angle","Letting alcohol dry"],"Both cause stasis and shift fluid out of the vein, concentrating cells and analytes."],
+[9,"R","A patient should NOT pump the fist during the draw because:",["It can raise potassium and other results","It makes veins smaller","It causes hemolysis only","It slows the draw"],"Muscle activity releases potassium and changes several results."],
+[9,"R","When should the patient open the fist?",["Once blood flow is established","Before the needle goes in","After the needle is removed","Never"],"Releasing the fist once blood flows reduces hemoconcentration."],
+[9,"R","When is the tourniquet released?",["As soon as blood flow is established, and always before removing the needle","After removing the needle","After all tubes are labeled","Never during the draw"],"Removing the needle with the tourniquet on causes bleeding and hematoma."],
+[9,"R","After withdrawing the needle, the patient should:",["Hold gauze pressure with the arm straight","Bend the arm tightly","Rub the site","Lift the arm and shake it"],"Straight-arm pressure prevents hematomas. Bending can reopen the site."],
+[9,"R","Before bandaging, you:",["Check that bleeding has stopped","Apply the bandage over active bleeding","Remove all gauze and leave","Wipe the site with alcohol"],"Make sure the bleeding has stopped first, then apply the bandage."],
+[9,"R","A required element on a specimen label is:",["The date and time of collection","The tube’s lot number","The room temperature","The patient’s insurance"],"Labels include full name, DOB or ID number, date, time and collector’s initials."],
+[9,"R","Who should label the tubes?",["The person who collected the specimen","Anyone in the lab","The patient","The courier"],"The collector labels at the bedside to keep the ID chain unbroken."],
+[9,"R","Tubes may be pre-labeled before the draw:",["No, label right after collection in front of the patient","Yes, always","Only for STATs","Only for outpatients"],"Pre-labeling risks putting labels on the wrong patient’s blood."],
+[9,"R","With a butterfly and a light blue tube first, why use a discard tube?",["To fill the tubing’s air space so the citrate tube fills correctly","To clean the needle","To test the vacuum","To warm the blood"],"Air in the tubing would underfill the citrate tube, so a discard tube clears it."],
+[9,"R","The discard tube for a butterfly draw is usually:",["A plain red or light blue tube","A lavender tube","A gold SST","A gray tube"],"A non-additive or extra citrate tube is used, then thrown away."],
+[9,"R","When transferring blood from a syringe, you should use:",["A syringe transfer device","The syringe needle to puncture tubes","Your hand to remove caps","A pipette"],"Transfer devices prevent needlesticks and hemolysis."],
+[9,"R","During syringe transfer, you should never:",["Push the plunger to force blood into the tube","Let the vacuum fill the tube","Follow the order of draw","Use a transfer device"],"Forcing blood causes hemolysis and can pop the stopper. Let the vacuum draw it in."],
+[9,"R","When using a syringe, pull the plunger:",["Slowly and gently","As fast as possible","Only halfway","With a jerk"],"Pulling too hard collapses the vein or hemolyzes the sample."],
+[9,"R","Capillary order of draw puts the EDTA tube:",["First, before platelets clump","Last","After the serum tube","It doesn’t matter"],"EDTA is first in skin punctures to get accurate platelet counts. Blood gases go first if ordered."],
+[9,"R","For a capillary puncture, clean the site with:",["70% isopropyl alcohol and let it dry","Povidone-iodine","Bleach","Chlorhexidine on infants under 2 months"],"Alcohol is used for skin punctures. Iodine falsely raises some results."],
+[9,"R","For an infant heel stick, the heel is first warmed for:",["About 3–5 minutes","1 hour","10 seconds","Not at all"],"Warming increases blood flow to the heel."],
+[9,"R","For a fingerstick, the lancet is applied:",["Firmly against the finger, then activated","Lightly hovering above","Parallel to the finger","At the fingertip edge"],"Firm contact gives the correct depth and a good puncture."],
+[9,"R","Which is NOT appropriate for a capillary collection?",["Milking the finger hard","Wiping the first drop","Warming the site","Using the side of the finger pad"],"Milking hemolyzes the sample and adds tissue fluid."],
+[9,"R","Microcollection tubes must be:",["Capped and mixed as soon as they’re filled","Left open","Shaken vigorously","Mixed after all tubes are full"],"Capping and mixing promptly keeps anticoagulant tubes from clotting."],
+[9,"R","The cephalic vein is located:",["On the lateral (thumb) side of the arm","On the medial (pinky) side","Behind the knee","On the wrist’s palm side"],"Cephalic: thumb side. Basilic: pinky side. Median cubital: middle."],
+[9,"R","In the H-pattern of antecubital veins, the vein crossing the middle is the:",["Median cubital","Basilic","Cephalic","Brachial"],"The median cubital connects the cephalic and basilic veins in the H-pattern."],
+[9,"R","The brachial artery lies near which vein?",["Basilic","Cephalic","Median cubital","Dorsal hand veins"],"The brachial artery and median nerve run deep near the basilic vein."],
+[9,"R","A rolling vein can be helped by:",["Anchoring firmly below the site","Probing","Inserting slowly sideways","Using a longer tourniquet time"],"Firm anchoring holds the vein in place for entry."],
+[9,"R","A collapsed vein during the draw is often caused by:",["Too much vacuum for a small vein","Too little tourniquet time","Using a 21 gauge on a large vein","Correct technique"],"Strong vacuum on a small vein can collapse it. Use a smaller tube or a syringe."],
+[9,"R","For a small or fragile vein, a good choice is:",["A butterfly with small-volume tubes or a syringe","A 16-gauge needle","A large 10 mL tube","Two tourniquets"],"Less vacuum and a smaller needle protect fragile veins."],
+[9,"R","The proper tourniquet tightness is:",["Tight enough to slow venous flow but not stop arterial flow","As tight as possible","Loose enough to slide off","Tight enough to stop the pulse"],"You should still feel a radial pulse with the tourniquet on."],
+[9,"R","A tourniquet should be tied so that:",["It releases with one pull of the loop","It needs scissors to remove","It knots tightly","The ends point toward the site"],"A quick-release loop lets you remove it with one hand, and the ends point away from the site."],
+[9,"R","Which is the correct order of steps?",["Identify, wash hands, apply tourniquet, select vein, clean, insert","Insert, clean, identify, wash hands","Clean, identify, insert, apply tourniquet","Label, identify, clean, insert"],"Identification and hand hygiene come first, then site selection, cleaning and insertion."],
+[9,"R","Why release the tourniquet and wait before cleaning if vein selection took a while?",["To avoid exceeding the 1-minute limit during the draw","To save the tourniquet","To let the alcohol work","It’s not necessary"],"If selection used up time, release and reapply after cleaning so the tourniquet isn’t on too long during the draw."],
+[9,"R","Fill tubes until:",["The vacuum is exhausted and blood stops flowing","Half full","Overflowing","The cap pops off"],"Proper fill keeps the blood-to-additive ratio correct."],
+[9,"R","Right after removing a tube with additive, you:",["Gently invert it the required number of times","Shake it hard","Set it aside to mix later","Open it to check"],"Prompt gentle inversion prevents clots and mixes additives evenly."],
+[9,"R","A hematoma can be caused by:",["The needle going through the vein","Correct needle angle","Releasing the tourniquet early","Letting alcohol dry"],"Blood leaks into tissue when the needle goes through or only partly into the vein."],
+[9,"R","To help prevent a hematoma, you should:",["Release the tourniquet before removing the needle and apply pressure","Bend the patient’s arm after","Use a bigger needle","Leave the tourniquet on"],"Releasing first and straight-arm pressure afterward prevent blood leaking into tissue."],
+[9,"R","Hemolysis can be caused by:",["Drawing through a small needle with a large tube","Inverting gently","Letting alcohol dry","Using the median cubital vein"],"High vacuum through a small needle damages RBCs. So do shaking and drawing through a hematoma."],
+[9,"R","A sample drawn above an IV infusion may show:",["Contamination from the IV fluid","Perfect results","Hemoconcentration only","Lipemia"],"IV fluid dilutes the specimen and can falsely change results, like glucose or electrolytes."],
+[9,"R","If you must draw below an IV, you should:",["Have the nurse stop the IV for at least 2 minutes, draw below it, and document","Draw above it","Draw from the IV line","Not document"],"Stopping the IV briefly and drawing below it reduces contamination. Document the IV and site."],
+[9,"R","A specimen for a blood smear from a fingerstick uses:",["The second drop","The first drop","Blood scraped from the skin","Serum"],"The first drop is wiped away because it contains tissue fluid."],
+[9,"R","After a fingerstick, the patient should:",["Hold gauze pressure until bleeding stops","Squeeze the finger","Wave the hand","Put the finger in the mouth"],"Gentle pressure with gauze stops the bleeding."],
+[9,"R","A bandage is not recommended for:",["Children under 2","Adults","Teenagers","Outpatients"],"Infants and young children can choke on bandages."],
+[9,"R","Which item belongs in a standard phlebotomy tray?",["Gauze, tourniquet, alcohol pads, needles, tubes, bandages","Scalpels","Sterile drapes","IV catheters"],"These are the standard venipuncture supplies."],
+[9,"R","Why is a 25-gauge needle generally avoided for routine draws?",["It’s so small it can hemolyze blood","It’s too large","It’s too expensive","It doesn’t fit holders"],"Very small needles damage red cells and fill slowly."],
+[9,"R","The holder’s purpose is to:",["Hold the needle and tubes securely during the draw","Store blood","Mix additives","Measure blood volume"],"The holder connects the multisample needle and lets tubes be changed safely."],
+[9,"R","A multisample needle has:",["A rubber sleeve over the back end to prevent leakage between tubes","Two bevels facing down","No safety device","A built-in tube"],"The sleeve covers the back needle so blood doesn’t leak while you change tubes."],
+[9,"R","Venous blood is normally:",["Dark red","Bright red","Clear","Pink and foamy"],"Venous blood is dark red because it’s less oxygenated. Bright red suggests arterial blood."],
+[9,"R","A patient’s arm is very hairy at the site. You:",["Clean thoroughly and anchor carefully; don’t shave unless policy allows","Shave the area with a razor","Pluck the hair","Draw without cleaning"],"Shaving isn’t routine and can cause nicks and infection."],
+[9,"R","If no blood enters the tube after insertion, you might first:",["Check that the tube is fully pushed onto the needle","Remove the needle immediately","Probe deeply","Shake the tube"],"The tube may not be engaged. Push it fully onto the back needle."],
+[9,"R","A patient says they feel a burning, electric sensation. You:",["Stop and remove the needle immediately","Continue","Push the needle deeper","Tighten the tourniquet"],"Burning or electric pain suggests nerve involvement, so stop right away."],
+[9,"R","For a patient with an elevated bleeding risk, after the draw you:",["Hold pressure longer and check before bandaging","Apply a pressure bandage immediately","Bend the arm","Skip pressure"],"Longer pressure and a careful check prevent hematoma and continued bleeding."]
+].forEach(q=>Q.push(q));
+/* ---------- National bank expansion: Safety & Compliance ---------- */
+[
+[9,"S","Standard Precautions means treating:",["All blood and body fluids as potentially infectious","Only known HIV patients as infectious","Only visibly bloody fluids as infectious","Only isolation patients carefully"],"Standard Precautions apply to every patient, every time."],
+[9,"S","Which is an engineering control under OSHA?",["Needles with safety devices and sharps containers","Hand washing","Not recapping needles","Wearing gloves"],"Engineering controls are devices that isolate or remove the hazard, like safety needles and sharps containers."],
+[9,"S","Which is a work practice control?",["Never recapping a used needle","A sharps container","A safety needle","A biosafety cabinet"],"Work practice controls are how you do the task, like not recapping and hand hygiene."],
+[9,"S","Gloves must be changed:",["Between every patient, with hand hygiene in between","Every hour","Only when torn","Once per shift"],"New gloves and hand hygiene for each patient prevent cross-contamination."],
+[9,"S","Alcohol-based hand rub should be rubbed in:",["Until hands are completely dry","For 5 seconds, then wiped off","Only on the palms","Then rinsed with water"],"Cover all surfaces and rub until dry, about 20 seconds."],
+[9,"S","Hands must be washed with soap and water when:",["They are visibly soiled","They look clean","You’ve just used hand rub","You’re putting on gloves"],"Hand rub doesn’t remove dirt or visible contamination."],
+[9,"S","Hand hygiene is required:",["Before and after each patient and after removing gloves","Only at the start of a shift","Only after visible contamination","Only before eating"],"Gloves can have tiny holes, so clean hands after removing them too."],
+[9,"S","A small blood spill on a countertop is cleaned with:",["A 1:10 bleach solution or approved disinfectant, wearing gloves","Plain water","Hand sanitizer","A dry paper towel only"],"Absorb the spill, then disinfect per policy with 1:10 bleach or an EPA-approved product."],
+[9,"S","Broken glass contaminated with blood should be picked up with:",["Tongs, a brush and dustpan, or forceps","Gloved hands","Bare hands carefully","A wet paper towel"],"Never pick up contaminated glass by hand. Use mechanical means."],
+[9,"S","Blood-soaked gauze is discarded in a:",["Red biohazard bag or container","Regular trash","Recycling bin","Sharps container only"],"Items saturated with blood are regulated medical waste."],
+[9,"S","The universal biohazard symbol is usually:",["Fluorescent orange or orange-red","Blue","Green","Black on white only"],"OSHA requires the biohazard symbol in fluorescent orange or orange-red."],
+[9,"S","Eating and drinking are allowed in the lab:",["Never in specimen areas","At your workstation","Near the centrifuge","If you wear gloves"],"No eating, drinking, applying cosmetics or handling contact lenses where there may be exposure."],
+[9,"S","Lab coats or gowns worn during collection should be:",["Removed before leaving the work area","Worn to lunch","Taken home to wash","Worn all day everywhere"],"PPE stays in the work area to prevent spreading contamination."],
+[9,"S","Blood splashes into your eyes. You:",["Flush at the eyewash station for at least 15 minutes and report it","Rub your eyes","Wait to see if symptoms appear","Rinse briefly with hand sanitizer"],"Flush right away for at least 15 minutes, then report and get medical evaluation."],
+[9,"S","After a needlestick, post-exposure HIV treatment (PEP) works best if started:",["As soon as possible, ideally within hours","After 2 weeks","Only if symptoms appear","After test results return"],"PEP should start as soon as possible, ideally within hours and no later than 72 hours."],
+[9,"S","The sharps injury log must:",["Record the device type and how the injury happened, protecting the worker’s privacy","Include the worker’s home address","Be posted publicly","Be kept only on paper"],"OSHA requires employers to log sharps injuries while keeping the worker confidential."],
+[9,"S","Which patients need airborne precautions?",["Those with tuberculosis, measles or chickenpox","Those with MRSA","Those with influenza","Those with C. diff"],"These spread on tiny particles that stay in the air."],
+[9,"S","C. diff requires:",["Contact precautions and soap-and-water hand washing","Airborne precautions","Droplet precautions only","No special precautions"],"C. diff spores resist alcohol, so wash with soap and water."],
+[9,"S","Protective (reverse) isolation protects:",["An immunocompromised patient from infection","Staff from the patient","Visitors from staff","Specimens from light"],"Neutropenic and transplant patients are protected from germs others carry in."],
+[9,"S","The correct order for removing PPE is:",["Gloves, goggles or face shield, gown, mask","Mask, gown, gloves, goggles","Gown, gloves, mask, goggles","Goggles, mask, gloves, gown"],"Remove the most contaminated items first, then hand hygiene after."],
+[9,"S","RACE in a fire stands for:",["Rescue, Alarm, Contain, Extinguish or Evacuate","Run, Alert, Call, Exit","Remove, Assess, Call, Escape","Rescue, Assist, Clear, Exit"],"Rescue anyone in danger, pull the alarm, contain the fire by closing doors, then extinguish or evacuate."],
+[9,"S","A Class A fire involves:",["Ordinary combustibles like paper, wood and cloth","Flammable liquids","Electrical equipment","Metals"],"A is for ash: ordinary materials."],
+[9,"S","An ABC fire extinguisher can be used on:",["Ordinary combustibles, flammable liquids and electrical fires","Only paper fires","Only metal fires","Only cooking oil fires"],"Multipurpose ABC extinguishers cover the most common fire classes."],
+[9,"S","An electrical cord is frayed. You:",["Take the equipment out of service and report it","Tape it and keep using it","Ignore it","Unplug it by pulling the cord"],"Damaged electrical equipment is a shock and fire hazard."],
+[9,"S","A coworker is being shocked by equipment. First, you:",["Turn off the power or move them with a nonconductive object","Grab them with your hands","Pour water on them","Wait for help"],"Touching them could shock you too. Cut the power first, then call for help and give CPR if needed."],
+[9,"S","A chemical splashes on your skin. You:",["Rinse with running water for at least 15 minutes","Wipe it off and continue","Apply lotion","Cover it with a bandage"],"Flush right away, then check the SDS and report."],
+[9,"S","Which agency regulates lab testing quality through CLIA?",["CMS","OSHA","HIPAA","NIOSH"],"CMS administers CLIA, with the FDA and CDC also involved."],
+[9,"S","A CLIA-waived lab must:",["Follow the manufacturer’s instructions and have a CLIA certificate","Have no certificate","Run tests without QC","Perform high-complexity tests"],"Even waived testing needs a CLIA certificate and must follow the manufacturer’s instructions."],
+[9,"S","QC results that are out of range must be:",["Documented along with the corrective action taken","Ignored if patients are waiting","Erased","Repeated until they pass without notes"],"Document the failure and what you did to fix it before testing patients."],
+[9,"S","Calibration of an instrument means:",["Adjusting it to known standards so it reads accurately","Cleaning it","Turning it on","Ordering supplies"],"Calibration sets the instrument against known standards for accuracy."],
+[9,"S","Who can see a patient’s lab results under HIPAA?",["Those directly involved in the patient’s care, as needed","Any hospital employee","The patient’s employer","Anyone who asks politely"],"Access is limited to those with a job-related need."],
+[9,"S","Which is protected health information (PHI)?",["A patient’s name with their test results","The hospital’s address","A blank requisition","The lab’s phone number"],"Any information that identifies a patient and relates to their health is PHI."],
+[9,"S","A patient’s family member calls asking for results. You:",["Don’t release them; follow the release policy and refer to the provider","Read the results","Release them if they know the DOB","Email them"],"Results are released only to authorized people per policy and the patient’s permission."],
+[9,"S","Logging out of the computer when you step away protects:",["Patient confidentiality","The printer","Lab temperature","Specimen stability"],"Leaving records open exposes PHI."],
+[9,"S","Faxing results to the wrong number is an example of:",["A HIPAA breach that must be reported","Good practice","Quality control","An OSHA violation only"],"Misdirected PHI is a privacy breach. Report it per policy."],
+[9,"S","Scope of practice for a phlebotomist means:",["Performing only the duties you’re trained and authorized to do","Doing anything the patient asks","Diagnosing conditions","Prescribing tests"],"Staying within your scope protects patients and you legally."],
+[9,"S","You make a labeling error. The ethical thing to do is:",["Report it immediately so it can be corrected","Hide it","Fix the label yourself after the fact","Blame the courier"],"Honest reporting protects patients. Relabeling a specimen yourself isn’t allowed."],
+[9,"S","Which is a patient right?",["Refusing treatment","Seeing other patients’ records","Choosing the lab’s tube supplier","Skipping identification"],"Patients have the right to refuse, privacy, respect and informed consent."],
+[9,"S","Your gloves tear during a draw. You:",["Finish safely if possible, then remove them, perform hand hygiene and re-glove","Keep working with torn gloves for the rest of the day","Remove them and continue bare-handed","Tape over the tear"],"Change torn gloves as soon as it’s safe, with hand hygiene in between."],
+[9,"S","Needles should be disposed of:",["Immediately after use, at the point of use","At the end of the shift","After recapping","In the regular trash if capped"],"Activate the safety device and drop the unit in the sharps container right away."],
+[9,"S","The safety feature on a needle should be activated:",["Immediately after the needle leaves the vein","Before the draw","At the end of the shift","Only if the patient is high-risk"],"Prompt activation prevents needlesticks."],
+[9,"S","A patient collapses and isn’t breathing. After calling for help, you:",["Begin CPR, starting with compressions","Give them water","Wait for the nurse","Take their blood pressure"],"Call for help, then start high-quality compressions right away."],
+[9,"S","An AED is used to:",["Deliver a shock to restore a normal heart rhythm","Measure blood pressure","Check blood glucose","Deliver oxygen"],"An automated external defibrillator shocks shockable rhythms during cardiac arrest."],
+[9,"S","Signs of shock include:",["Pale, cool, clammy skin and a rapid, weak pulse","Flushed, dry skin","Slow, strong pulse","High fever"],"Shock causes poor circulation: pale, clammy skin and a weak, fast pulse."],
+[9,"S","For a patient in shock, you should:",["Keep them lying down and warm, and get help","Have them stand","Give food","Leave them alone"],"Lay them down, keep them warm and call for emergency help."],
+[9,"S","For a bleeding wound, first aid starts with:",["Direct pressure with clean gauze","Removing all clothing","Washing with alcohol","Applying ice only"],"Firm direct pressure controls most bleeding."],
+[9,"S","Which safety habit prevents back injuries?",["Bend your knees and keep loads close when lifting","Twist while lifting","Lift with your back","Carry heavy loads alone"],"Good body mechanics protect your back when moving patients or supplies."],
+[9,"S","Latex allergy symptoms can range from a rash to:",["Anaphylaxis","Lower blood sugar","Hemolysis","Lipemia"],"Severe latex reactions can be life-threatening. Know which patients and staff are allergic."],
+[9,"S","An incident report should be:",["Factual, completed promptly, and not placed in the patient’s chart","Your opinion of who’s at fault","Written days later","Placed in the patient’s chart"],"Incident reports are objective and internal, and are filed separately from the medical record."],
+[9,"S","A specimen spills inside a centrifuge. You:",["Wait for it to stop, keep the lid closed briefly to let aerosols settle, then clean and disinfect with PPE","Open it right away while spinning","Ignore it","Wipe it with your hand"],"Let aerosols settle, then clean carefully with proper PPE and disinfectant."],
+[9,"S","The Bloodborne Pathogens Standard requires employers to provide:",["PPE at no cost to employees","Free meals","Uniforms for home use","Personal vehicles"],"Employers must provide appropriate PPE free of charge."],
+[9,"S","Bloodborne pathogens training must be provided:",["At hire and at least annually","Once in a career","Only after an exposure","Every 5 years"],"OSHA requires training at hire and every year after."],
+[9,"S","Which is the most likely way a phlebotomist is exposed to bloodborne pathogens?",["A needlestick injury","Shaking hands","Breathing near a patient","Touching intact skin"],"Percutaneous injuries from contaminated sharps are the main risk."]
+].forEach(q=>Q.push(q));
 
 /* =========================================================
    STATE & STORAGE
@@ -2098,7 +2900,7 @@ function header(title,back){
   if(back)$("#backBtn").onclick=back;
 }
 function navbar(){
-  const items=[["today","Today"],["days","Days"],["drills","Drills"],["exam","Exam"],["listen","Listen"]];
+  const items=[["today","Today"],["days","Days"],["drills","Drills"],["exam","Prep"],["listen","Listen"]];
   $("#nav").innerHTML=items.map(([k,l])=>`<button data-tab="${k}" ${V.tab===k?'aria-current="page"':""}>${ICON[k]}${l}</button>`).join("");
   $$("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 }
@@ -2112,6 +2914,9 @@ function render(){
   if(T==="today")return renderToday();
   if(T==="days")return sub&&sub.day!=null?renderDay(sub.day,sub.pane||"notes"):renderDays();
   if(T==="drills")return renderDrills();
+  if(T==="exam"&&sub==="build")return renderBuild();
+  if(T==="exam"&&sub==="levels")return renderLevels();
+  if(T==="exam"&&sub==="stats")return renderStats();
   if(T==="exam"&&sub==="nhaIntro")return renderNhaIntro();
   if(T==="exam"&&sub==="nha")return renderNha();
   if(T==="exam"&&sub==="nhaReview")return renderNhaReview();
@@ -2143,7 +2948,7 @@ function renderToday(){
 
   ${courseDone(now)?`<section class="card"><p class="eyebrow">Next · national certification</p><h2>NHA CPT exam prep</h2>
     <p class="muted small" style="margin-top:6px">Take a full practice exam built like the real one (120 questions, 2 hours, pass at 390), then fix what you missed. Aim to pass two in a row before you test.</p>
-    <div class="btns" style="margin-top:12px"><button class="btn primary" id="nNha">${S.nha?"Resume practice exam":"Practice exam"}</button><button class="btn" id="nMiss">Fix my misses</button></div></section>`:""}
+    <div class="btns" style="margin-top:12px"><button class="btn primary" id="nNha">${S.nha?"Resume practice exam":"Practice exam"}</button><button class="btn" id="nQuick">Quick 10</button><button class="btn" id="nPrep">Question of the day</button></div></section>`:""}
   ${finalSoon?`<section class="card"><p class="eyebrow">${ymd(now)===FINAL_DAY?"Today":"Fri, Dec 4"} · Exam 6 + Final</p><h2>Your final covers Days 1–6</h2>
     <p class="muted small" style="margin-top:6px">Take the Day 6 quiz for Exam 6, then a full-length mock final from everything so far. Finish with Fix my misses, and read “When your sources disagree” in the Exam tab.</p>
     <div class="btns" style="margin-top:12px"><button class="btn primary" id="fMock">Mock final · 100 q</button><button class="btn" id="fDay6">Day 6 quiz</button><button class="btn" id="fMiss">Fix my misses</button><button class="btn" id="fDiff">Sources disagree</button></div></section>`:""}
@@ -2197,7 +3002,7 @@ function renderToday(){
     <p class="muted small" style="margin-top:10px">Draw Ready ${typeof DR_VERSION!=="undefined"?DR_VERSION:""}</p>
     <div id="confirmBox"></div>
   </section>`;
-  if($("#nNha")){$("#nNha").onclick=()=>go("exam",S.nha?"nha":"nhaIntro");$("#nMiss").onclick=()=>{openMisses().length?startQuiz("misses"):toast("No misses to fix right now")}}
+  if($("#nNha")){$("#nNha").onclick=()=>go("exam",S.nha?"nha":"nhaIntro");$("#nQuick").onclick=quick10;$("#nPrep").onclick=()=>go("exam")}
   if($("#fMock")){$("#fMock").onclick=()=>startQuiz("exam",100);$("#fDay6").onclick=()=>go("days",{day:6,pane:"quiz"});$("#fMiss").onclick=()=>{openMisses().length?startQuiz("misses"):toast("No misses to fix right now")};$("#fDiff").onclick=()=>{go("exam");setTimeout(()=>{const e=$("#diffs");if(e){e.open=true;e.scrollIntoView({behavior:"smooth"})}},50)}}
   $("#setStart").onchange=e=>{const v=e.target.value;if(!v){S.start="";save();render();return}S.start=v;S.skip=S.skip.filter(x=>x>=v);save();toast(parseYmd(v).getDay()===5?"Class dates set":"Saved. That date isn’t a Friday");render()};
   $$("[data-skip]").forEach(b=>b.onclick=()=>{const k=b.dataset.skip;S.skip=S.skip.includes(k)?S.skip.filter(x=>x!==k):S.skip.concat(k);save();render()});
@@ -2319,36 +3124,39 @@ function renderDeck(){
    QUIZ ENGINE
    ========================================================= */
 const QUIZ_N=50;
-function startQuiz(kind,arg,size){
+function startQuiz(kind,arg,size,opt){
+  opt=opt||null;
   let ids;
   const all=Q.map((q,i)=>i);
   if(kind==="day") ids=shuffle(all.filter(i=>Q[i][0]===arg)).slice(0,size||QUIZ_N);
   else if(kind==="misses") ids=shuffle(openMisses()).slice(0,25);
   else if(kind==="exam") ids=examPick(arg);
+  else if(kind==="level") ids=opt&&opt.ids;
   else ids=arg; // generated items
   if(!ids||!ids.length){toast("No questions here yet");return}
   const items=ids.map(id=>{
     if(typeof id==="object")return id;
     const q=Q[id];const order=shuffle([0,1,2,3].filter(k=>q[3][k]!=null));
-    return {id,w:q[0],d:q[1],text:q[2],choices:order.map(k=>q[3][k]),ans:order.indexOf(0),why:q[4]};
+    return {id,w:q[0],d:q[1],text:opt?nhaText(q[2]):q[2],choices:order.map(k=>q[3][k]),ans:order.indexOf(0),why:q[4]};
   });
   quiz={kind,arg,size,items,i:0,pick:Array(items.length).fill(null),locked:Array(items.length).fill(false),
-    instant:kind!=="exam",from:V,started:Date.now(),limit:kind==="exam"?Math.round(items.length*72):0};
+    instant:opt&&opt.instant!=null?opt.instant:kind!=="exam",from:V,started:Date.now(),opt,
+    limit:opt&&opt.limit!=null?opt.limit*items.length:kind==="exam"?Math.round(items.length*72):0};
   V={tab:V.tab,sub:"quiz"};render();
 }
 function examPool(){return Q.map((q,i)=>i).filter(qOk)}
 function examPick(n){return shuffle(examPool()).slice(0,n)}
-function quizTitle(){const k=quiz.kind;return k==="day"?dayName(quiz.arg)+" quiz":k==="misses"?"Fix my misses":k==="exam"?"Mock exam":k==="qf"?"Tube quick-fire":k==="next"?"What comes next?":"Quiz"}
+function quizTitle(){const k=quiz.kind;if(quiz.opt&&quiz.opt.title)return quiz.opt.title;return k==="day"?dayName(quiz.arg)+" quiz":k==="misses"?"Fix my misses":k==="exam"?"Mock exam":k==="qf"?"Tube quick-fire":k==="next"?"What comes next?":"Quiz"}
 function renderQuiz(){
   const z=quiz,it=z.items[z.i],sel=z.pick[z.i],locked=z.locked[z.i];
   header(quizTitle(),()=>{clearInterval(examTimer);V=z.from;quiz=null;render()});
   const L="ABCD",answered=z.pick.filter(p=>p!==null).length;
   let fb="";
   if(z.instant&&locked){const ok=sel===it.ans;fb=`<div class="explain ${ok?"yes":"no"}"><b>${ok?"Correct":"Not quite · answer: "+esc(it.choices[it.ans])}</b>${esc(it.why||"")}</div>`}
-  const tag=it.tag||((it.w!=null?dayName(it.w)+" · ":"")+(DOMAINS[it.d]||""));
+  const tag=it.tag||(z.opt?DOMAINS[it.d]||"":(it.w!=null?dayName(it.w)+" · ":"")+(DOMAINS[it.d]||""));
   $("#app").innerHTML=`
    <div class="spread"><span class="pill acc">${esc(tag)}</span>
-   <span class="muted small num">${z.kind==="exam"?`<span class="timer" id="clock"></span> · `:""}${z.i+1} / ${z.items.length}</span></div>
+   <span class="muted small num" style="white-space:nowrap">${z.limit?`<span class="timer" id="clock"></span> · `:""}<button class="flagq ${S.flags&&S.flags[it.id]?"on":""}" id="qFlag" aria-pressed="${S.flags&&S.flags[it.id]?"true":"false"}" ${it.id==null?"hidden":""}>${S.flags&&S.flags[it.id]?"Flagged":"Flag"}</button> ${z.i+1} / ${z.items.length}</span></div>
    <div class="bar"><i style="width:${((z.instant?z.i+(locked?1:0):answered)/z.items.length*100).toFixed(1)}%"></i></div>
    <p class="qtext">${esc(it.text)}</p>
    <div class="choices">${it.choices.map((c,k)=>{
@@ -2366,12 +3174,14 @@ function renderQuiz(){
     if(z.instant){z.locked[z.i]=true;recordAnswer(it,k===it.ans)}
     render();
   });
+  $("#qFlag").onclick=()=>{S.flags=S.flags||{};if(S.flags[it.id])delete S.flags[it.id];else S.flags[it.id]=1;save();render()};
   const nx=()=>{if(z.i<z.items.length-1){z.i++;render();window.scrollTo(0,0)}else finishQuiz()};
   if(z.instant){$("#qNext").onclick=nx;$("#qQuit").onclick=()=>finishQuiz(true)}
-  else{$("#qPrev").onclick=()=>{z.i--;render()};$("#qNext").onclick=nx;tickClock();clearInterval(examTimer);examTimer=setInterval(tickClock,1000)}
+  else{$("#qPrev").onclick=()=>{z.i--;render()};$("#qNext").onclick=nx}
+  if(z.limit){tickClock();clearInterval(examTimer);examTimer=setInterval(tickClock,1000)}
 }
 function tickClock(){
-  if(!quiz||quiz.kind!=="exam")return;
+  if(!quiz||!quiz.limit)return;
   const left=Math.max(0,quiz.limit-Math.floor((Date.now()-quiz.started)/1000));
   const el=$("#clock");if(el)el.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
   if(left===0){clearInterval(examTimer);toast("Time’s up");finishQuiz()}
@@ -2387,11 +3197,12 @@ function finishQuiz(early){
   clearInterval(examTimer);
   const z=quiz;let items=z.items,picks=z.pick;
   if(early){const n=z.locked.lastIndexOf(true)+1;if(n===0){V=z.from;quiz=null;render();return}items=items.slice(0,n);picks=picks.slice(0,n)}
-  if(z.kind==="exam")items.forEach((it,k)=>recordAnswer(it,picks[k]===it.ans));
+  if(!z.instant)items.forEach((it,k)=>recordAnswer(it,picks[k]===it.ans));
   const c=items.reduce((n,it,k)=>n+(picks[k]===it.ans?1:0),0),n=items.length,pct=Math.round(c/n*100);
   const dom={};items.forEach((it,k)=>{const d=it.d||"R";dom[d]=dom[d]||{c:0,n:0};dom[d].n++;if(picks[k]===it.ans)dom[d].c++});
   const rec={kind:z.kind,d:z.kind==="day"?z.arg:null,c,n,pct,t:Date.now(),secs:Math.round((Date.now()-z.started)/1000)};
   if(z.kind==="day"&&!early)S.best[z.arg]=Math.max(S.best[z.arg]||0,pct);
+  if(z.kind==="level"&&!early){S.lvl=S.lvl||{};if(pct>=80){S.lvl[z.arg]=(S.lvl[z.arg]||0)+1;rec.levelUp=true}rec.lvl=(S.lvl[z.arg]||0)}
   if(z.kind==="qf"&&!early)S.qfBest=Math.max(S.qfBest||0,pct);
   if(z.kind==="next"&&!early)S.nextBest=Math.max(S.nextBest||0,pct);
   S.dt=S.dt||{};S.tt=S.tt||{};
@@ -2415,6 +3226,7 @@ function renderResult(){
      <div class="lrow"><span>${fmtDate(now,{month:"2-digit",day:"2-digit",year:"2-digit"})} ${now.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"})}</span><span>BAR 75%</span><span>${Math.floor(rec.secs/60)}m ${rec.secs%60}s</span></div>
      <div class="bc" aria-hidden="true"></div>
    </div>
+   ${rec.kind==="level"?`<section class="card ${rec.levelUp?"lvlup":""}"><p class="eyebrow">Level Up · ${esc(DOMAINS[quiz.arg])}</p><h2>${rec.levelUp?"Level up! You’re on level "+(rec.lvl+1):"Score 80% to level up"}</h2><p class="muted small">${rec.levelUp?"The next 10 questions are waiting in this area.":"Review the misses below, then try this level again."}</p></section>`:""}
    <p>${pass?(rec.pct>=90?"Strong. Well over the line.":"Passed. Review the misses below to lock it in."):"Below the 75% bar. Read the misses, run the flashcards, and retake. Each try pulls a new mix."}</p>
    <section class="card"><p class="eyebrow">By exam domain</p><div class="stack" style="padding-top:4px;gap:10px">
    ${Object.entries(r.dom).map(([d,v])=>{const p=Math.round(v.c/v.n*100);return `<div class="dombar"><span>${esc(DOMAINS[d]||d)}</span><div class="bar ${p<75?"low":""}"><i style="width:${p}%"></i></div><span class="num small">${v.c}/${v.n}</span></div>`}).join("")}
@@ -2427,6 +3239,8 @@ function renderResult(){
   $("#rAgain").onclick=()=>{const k=z.kind,a=z.arg;V=z.from;
     if(k==="qf")startQuickFire();else if(k==="next")startNextQuiz();
     else if(k==="misses"&&!openMisses().length){quiz=null;toast("All misses cleared");render()}
+    else if(k==="level"){quiz=null;startLevel(a)}
+    else if(z.opt&&z.opt.regen){const ids=z.opt.regen();ids.length?startQuiz(k,ids,z.size,z.opt):(quiz=null,toast("Nothing left in this set"),render())}
     else startQuiz(k,a,z.size)};
 }
 
@@ -2555,12 +3369,169 @@ function startNextQuiz(){
   startQuiz("next",items);
 }
 
+const DIFFS_HTML=`<p class="muted small" style="margin-top:8px">If a question names a source (“per your slides”, “per your textbook”), answer with that one. If it doesn’t, go with your slides; your instructor writes the exam from them. <b>For the NHA national exam, use the national standard</b> (CDC, CLSI, AHA, NHA) instead.</p><div class="tubetable"><div class="trow"><div class="grow"><b>Handwashing</b><p class="muted small">Slides: lather at least 15 seconds. CDC: 20 seconds.</p></div></div><div class="trow"><div class="grow"><b>Heart rate</b><p class="muted small">Slides: 60–80 beats/min. Most references: 60–100.</p></div></div><div class="trow"><div class="grow"><b>Adult CPR depth</b><p class="muted small">Slides: 1.5–2 in. American Heart Association: at least 2 in.</p></div></div><div class="trow"><div class="grow"><b>HbA1c</b><p class="muted small">Class handout and textbook: 4–6 weeks. NHA and national references: about 2–3 months.</p></div></div><div class="trow"><div class="grow"><b>Tube inversions</b><p class="muted small">Slides: 8–10 for every tube. Textbook appendix: light blue 3–4, serum 5–6.</p></div></div><div class="trow"><div class="grow"><b>Capillary sticks</b><p class="muted small">Slides: preferred under 1 year, heel up to 1 year. Textbook: under 2 years, heel under 6 months.</p></div></div><div class="trow"><div class="grow"><b>Fingerstick microtube</b><p class="muted small">Slides: invert 10 times. Textbook: lavender microtubes need at least 20 mixes.</p></div></div><div class="trow"><div class="grow"><b>Fasting glucose</b><p class="muted small">Day 3 slides: 70–110. POCT handout: 77–99.</p></div></div><div class="trow"><div class="grow"><b>Total cholesterol</b><p class="muted small">Day 3 slides: 140–200. POCT handout: under 200.</p></div></div><div class="trow"><div class="grow"><b>Newborn spots drying</b><p class="muted small">Slides: at least 4 hours. Textbook appendix: about 3 hours.</p></div></div><div class="trow"><div class="grow"><b>Iodine allergy (cultures)</b><p class="muted small">Slides: chlorhexidine. Textbook: 4 alcohol cleanings.</p></div></div><div class="trow"><div class="grow"><b>Semen transport</b><p class="muted small">Slides: warm, 36–38 °C, never refrigerate. Textbook: room temperature.</p></div></div><div class="trow"><div class="grow"><b>Urine culture tube</b><p class="muted small">Slides: room temperature up to 72 hours. Handout: gray C&S tube 48 hours.</p></div></div><div class="trow"><div class="grow"><b>Culture skin prep</b><p class="muted small">Slides: back and forth, 1 minute each. Textbook: concentric circles for alcohol/iodine.</p></div></div><div class="trow"><div class="grow"><b>Re-touching the site</b><p class="muted small">Slides: never re-palpate after cleaning. Textbook: depends on the facility.</p></div></div><div class="trow"><div class="grow"><b>Urine pH</b><p class="muted small">Slides: 5.5–8.0. Most references: 4.5–8.0.</p></div></div><div class="trow"><div class="grow"><b>Hemolysis</b><p class="muted small">Slides: a phlebotomist collection error. Textbook: sometimes the patient’s condition.</p></div></div><div class="trow"><div class="grow"><b>Fridge temperature</b><p class="muted small">2–8 °C is 35.6–46.4 °F (the slide’s °F numbers are a typo).</p></div></div><div class="trow"><div class="grow"><b>Serum separation</b><p class="muted small">Slides: within 2 hours after spinning. CLSI: within 2 hours of collection.</p></div></div><div class="trow"><div class="grow"><b>Coag testing</b><p class="muted small">Slides: within 1 hour (PT up to 24 h). CLSI allows PTT up to 4 hours.</p></div></div><div class="trow"><div class="grow"><b>Automated carrier</b><p class="muted small">Slides: a courier with a vehicle. Elsewhere it usually means a robotic track system.</p></div></div><div class="trow"><div class="grow"><b>Arterial sticks</b><p class="muted small">CPT I phlebotomists don’t do them; in California a CPT II can.</p></div></div></div>`;
+/* =========================================================
+   POCKET-PREP-STYLE STUDY MODES (national question bank)
+   ========================================================= */
+const PREP_W={S:26,P:20,R:28,X:12,H:14};
+function hash(s){s=String(s);let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function bankPool(){return Q.map((q,i)=>i).filter(nhaOk)}
+function bankOf(d){return bankPool().filter(i=>Q[i][1]===d)}
+function seenIds(){return bankPool().filter(i=>S.qs&&S.qs[i])}
+function flaggedIds(){return Object.keys(S.flags||{}).map(Number).filter(i=>Q[i])}
+function bankMissed(){return openMisses()}
+function bankStats(){
+  const pool=bankPool(),out={answered:0,right:0,tries:0,dom:{}};
+  Object.keys(PREP_W).forEach(d=>out.dom[d]={n:0,seen:0,right:0,tries:0});
+  pool.forEach(i=>{const d=Q[i][1],st=S.qs&&S.qs[i],o=out.dom[d];if(!o)return;o.n++;
+    if(st){o.seen++;out.answered++;o.right+=st[0];o.tries+=st[0]+st[1];out.right+=st[0];out.tries+=st[0]+st[1]}});
+  out.total=pool.length;out.pct=out.tries?Math.round(out.right/out.tries*100):null;
+  const ready=Object.entries(out.dom).every(([d,o])=>o.tries>=15);
+  if(ready){const w=Object.entries(PREP_W).reduce((a,[d,wt])=>a+wt*(out.dom[d].right/out.dom[d].tries),0)/100;out.pred=nhaScaled(w);out.wpct=Math.round(w*100)}
+  return out;
+}
+/* Question of the Day */
+function qotd(){
+  const t=ymd(new Date());
+  if(!S.qotd||S.qotd.d!==t||!Q[S.qotd.id]){
+    const pool=bankPool(),fresh=pool.filter(i=>!(S.qs&&S.qs[i])),list=fresh.length?fresh:pool;
+    const id=list[hash(t)%list.length];S.qotd={d:t,id,o:shuffle([0,1,2,3]),p:null};save();
+  }
+  return S.qotd;
+}
+function qotdHTML(){
+  const z=qotd(),q=Q[z.id],L="ABCD",done=z.p!=null,a=z.o.indexOf(0);
+  return `<section class="card qotd"><div class="spread"><p class="eyebrow">Question of the day</p><span class="pill">${esc(DOMAINS[q[1]])}</span></div>
+   <p class="qtext" style="margin:8px 0 12px">${esc(nhaText(q[2]))}</p>
+   <div class="choices">${z.o.map((k,j)=>{let c="";if(done){if(j===a)c="right";else if(j===z.p)c="wrong"}
+     return `<button class="choice ${c}" data-qd="${j}" ${done?"disabled":""}><span class="k">${L[j]}</span><span>${esc(q[3][k])}</span></button>`}).join("")}</div>
+   ${done?`<div class="explain ${z.p===a?"yes":"no"}"><b>${z.p===a?"Correct":"Not quite · answer: "+esc(q[3][0])}</b>${esc(q[4]||"")}</div><p class="muted small" style="margin-top:8px">${S.qotdStreak&&S.qotdStreak.n>1?S.qotdStreak.n+"-day streak · ":""}New question tomorrow.</p>`:""}</section>`;
+}
+function wireQotd(){
+  $$("[data-qd]").forEach(b=>b.onclick=()=>{const z=qotd();if(z.p!=null)return;z.p=+b.dataset.qd;
+    recordAnswer({id:z.id},z.p===z.o.indexOf(0));
+    const t=ymd(new Date()),y=ymd(addDays(new Date(),-1));S.qotdStreak=S.qotdStreak||{n:0,last:null};
+    if(S.qotdStreak.last!==t){S.qotdStreak.n=S.qotdStreak.last===y?S.qotdStreak.n+1:1;S.qotdStreak.last=t}
+    markStudy();save();render()});
+}
+/* Modes */
+function quick10(){const pick=()=>shuffle(bankPool()).slice(0,10);startQuiz("bank",pick(),10,{title:"Quick 10",regen:pick})}
+function timedQuiz(n){const pick=()=>shuffle(bankPool()).slice(0,n);startQuiz("timed",pick(),n,{title:"Timed quiz",instant:false,limit:60,regen:pick})}
+function missedQuiz(){const pick=()=>shuffle(bankMissed()).slice(0,25);const ids=pick();if(!ids.length){toast("No missed questions right now");return}startQuiz("bank",ids,25,{title:"Missed questions",regen:pick})}
+function flaggedQuiz(){const pick=()=>shuffle(flaggedIds()).slice(0,50);const ids=pick();if(!ids.length){toast("Flag questions during any quiz to study them here");return}startQuiz("bank",ids,50,{title:"Flagged questions",regen:pick})}
+function levelIds(d){return bankOf(d).sort((a,b)=>hash("lv"+a)-hash("lv"+b))}
+function levelInfo(d){const ids=levelIds(d),total=Math.ceil(ids.length/10),L=Math.min((S.lvl&&S.lvl[d])||0,total);return {ids,total,L,done:L>=total}}
+function startLevel(d){const li=levelInfo(d);
+  const set=li.done?shuffle(li.ids).slice(0,10):li.ids.slice(li.L*10,li.L*10+10);
+  startQuiz("level",d,10,{title:`${DOMAINS[d]} · Level ${li.done?"review":li.L+1}`,ids:set});
+}
+/* Build your own */
+function renderBuild(){
+  header("Build your own quiz",()=>go("exam"));
+  const B=S.build=S.build||{d:Object.keys(PREP_W),n:25,src:"all",fb:"now",timer:0};
+  const chip=(name,val,on,label)=>`<button class="chip ${on?"on":""}" data-b="${name}" data-v="${val}" aria-pressed="${on}">${label}</button>`;
+  const pool=buildPool(B);
+  $("#app").innerHTML=`
+   <section class="card"><p class="eyebrow">Content areas</p><div class="chips">${Object.keys(PREP_W).map(d=>chip("d",d,B.d.includes(d),esc(DOMAINS[d]))).join("")}</div></section>
+   <section class="card"><p class="eyebrow">Questions from</p><div class="chips">${[["all","All"],["new","Unanswered"],["missed","Missed"],["flag","Flagged"]].map(([v,l])=>chip("src",v,B.src===v,l)).join("")}</div></section>
+   <section class="card"><p class="eyebrow">How many</p><div class="chips">${[10,25,50,100].map(n=>chip("n",n,B.n===n,n)).join("")}</div></section>
+   <section class="card"><p class="eyebrow">Show answers</p><div class="chips">${chip("fb","now",B.fb==="now","After each question")}${chip("fb","end",B.fb==="end","At the end")}</div>
+    <p class="eyebrow" style="margin-top:12px">Timer</p><div class="chips">${chip("timer",0,!B.timer,"Off")}${chip("timer",60,B.timer===60,"1 min per question")}</div></section>
+   <button class="btn primary block" id="bGo" ${pool.length?"":"disabled"}>Start · ${Math.min(B.n,pool.length)} question${Math.min(B.n,pool.length)===1?"":"s"}</button>
+   <p class="muted small" style="text-align:center">${pool.length} available with these settings</p>`;
+  $$("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b,v=b.dataset.v;
+    if(k==="d"){B.d=B.d.includes(v)?B.d.filter(x=>x!==v):B.d.concat(v);if(!B.d.length)B.d=[v]}
+    else B[k]=(k==="n"||k==="timer")?+v:v;save();render()});
+  $("#bGo").onclick=()=>{const pick=()=>shuffle(buildPool(B)).slice(0,B.n);
+    startQuiz("build",pick(),B.n,{title:"Custom quiz",instant:B.fb==="now",limit:B.timer||0,regen:pick})};
+}
+function buildPool(B){
+  let ids=bankPool().filter(i=>B.d.includes(Q[i][1]));
+  if(B.src==="new")ids=ids.filter(i=>!(S.qs&&S.qs[i]));
+  if(B.src==="missed"){const m=new Set(bankMissed());ids=ids.filter(i=>m.has(i))}
+  if(B.src==="flag"){const f=S.flags||{};ids=ids.filter(i=>f[i])}
+  return ids;
+}
+/* Level Up */
+function renderLevels(){
+  header("Level Up",()=>go("exam"));
+  $("#app").innerHTML=`<p class="muted small">Work through each content area 10 questions at a time. Score 80% (8 of 10) to unlock the next level.</p>
+   <div class="stack" style="gap:10px;padding:0">${Object.keys(PREP_W).map(d=>{const li=levelInfo(d),p=Math.round(li.L/li.total*100);
+    return `<button class="action lvl" data-lv="${d}"><div class="grow" style="width:100%"><div class="spread"><h3>${esc(DOMAINS[d])}</h3><span class="pill ${li.done?"ok":"acc"}">${li.done?"Mastered":"Level "+(li.L+1)+" of "+li.total}</span></div>
+     <div class="bar" style="margin-top:8px"><i style="width:${p}%"></i></div><p class="muted small" style="margin-top:6px">${li.L*10>li.ids.length?li.ids.length:li.L*10} of ${li.ids.length} questions cleared · ${PREP_W[d]}% of the exam</p></div></button>`}).join("")}</div>`;
+  $$("[data-lv]").forEach(b=>b.onclick=()=>startLevel(b.dataset.lv));
+}
+/* Stats */
+function renderStats(){
+  header("Your stats",()=>go("exam"));
+  const st=bankStats(),last=S.history.filter(h=>h.kind==="nha").slice(-1)[0];
+  const weakest=Object.entries(st.dom).filter(([d,o])=>o.tries>=5).sort((a,b)=>a[1].right/a[1].tries-b[1].right/b[1].tries)[0];
+  $("#app").innerHTML=`
+   <section class="card hero"><p class="eyebrow">Exam readiness</p>
+    <div class="count num">${st.pred!=null?st.pred:"—"}</div>
+    <p class="where">${st.pred!=null?`Predicted score · passing is 390 · weighted by the NHA test plan`:`Answer at least 15 questions in every content area to see a predicted score`}</p>
+    <span class="weekpill">${st.answered} of ${st.total} answered · ${st.pct!=null?st.pct+"% correct":"no answers yet"}</span></section>
+   <div class="statgrid">
+    <div class="stat"><b class="num">${st.answered}</b><span>Questions answered</span></div>
+    <div class="stat"><b class="num">${st.pct!=null?st.pct+"%":"—"}</b><span>Average score</span></div>
+    <div class="stat"><b class="num">${streakNow()}</b><span>Day study streak</span></div>
+    <div class="stat"><b class="num">${last?last.scaled:"—"}</b><span>Last practice exam</span></div>
+   </div>
+   <section class="card"><p class="eyebrow">By content area</p><div class="stack" style="gap:12px;padding-top:6px">
+    ${Object.entries(st.dom).map(([d,o])=>{const p=o.tries?Math.round(o.right/o.tries*100):null;const cl=p==null?"":p>=80?"ok":p>=70?"warn":"bad";
+     return `<div><div class="spread small"><b>${esc(DOMAINS[d])}</b><span class="num">${p==null?"Not started":p+"%"} <span class="muted">· ${o.seen}/${o.n} seen</span></span></div><div class="bar"><i style="width:${p||0}%;${cl?`background:var(--${cl})`:""}"></i></div></div>`}).join("")}
+   </div><p class="muted small" style="margin-top:10px">Green is 80%+, amber 70–79%, red under 70%. The exam weights Safety 26%, Patient Prep 20%, Routine 28%, Special 12%, Processing 14%.</p></section>
+   ${weakest?`<button class="btn primary block" id="stWeak">Practice my weakest area: ${esc(DOMAINS[weakest[0]])}</button>`:""}
+   <section class="card"><p class="eyebrow">Recent activity</p>${S.history.slice(-8).reverse().map(h=>`<div class="spread small num" style="padding:6px 0;border-top:1px solid var(--line)"><span>${fmtDate(new Date(h.t),{month:"short",day:"numeric"})} · ${esc(histName(h))}</span><span>${h.kind==="nha"?h.scaled:h.pct+"%"}</span></div>`).join("")||`<p class="muted small">Nothing yet.</p>`}</section>`;
+  if($("#stWeak"))$("#stWeak").onclick=()=>{const d=weakest[0];const pick=()=>shuffle(bankOf(d)).slice(0,10);startQuiz("bank",pick(),10,{title:DOMAINS[d],regen:pick})};
+}
+function histName(h){return h.kind==="nha"?"NHA practice exam":h.kind==="day"?dayName(h.d)+" quiz":h.kind==="exam"?"Class mock exam":h.kind==="misses"?"Fix my misses":h.kind==="level"?"Level Up":h.kind==="timed"?"Timed quiz":h.kind==="build"?"Custom quiz":h.kind==="bank"?"Practice set":"Quiz"}
+/* Prep home (Exam tab) */
+function renderExamHome(){
+  header("Prep");
+  const st=bankStats(),ex=S.history.filter(h=>h.kind==="exam").slice(-5).reverse(),pool=examPool().length;
+  const miss=bankMissed().length,fl=flaggedIds().length;
+  $("#app").innerHTML=`
+   <button class="action readybar" id="toStats"><div class="grow"><p class="eyebrow">Question bank · ${st.total} questions</p><h3>${st.answered} answered · ${st.pct!=null?st.pct+"% correct":"start anywhere"}</h3>
+    <div class="bar" style="margin-top:8px"><i style="width:${(st.answered/st.total*100).toFixed(1)}%"></i></div>
+    <p class="muted small" style="margin-top:6px">${st.pred!=null?"Predicted score "+st.pred+" · tap for stats":"Tap for your stats"}</p></div>${chev}</button>
+   ${qotdHTML()}
+   <p class="eyebrow" style="margin:4px 2px 0">Study modes</p>
+   <div class="modes">
+    <button class="mode" id="mQuick"><b>Quick 10</b><span>10 random questions, answers as you go</span></button>
+    <button class="mode" id="mTimed"><b>Timed quiz</b><span>1 minute per question, answers at the end</span></button>
+    <button class="mode" id="mBuild"><b>Build your own</b><span>Pick areas, count, and missed or flagged</span></button>
+    <button class="mode" id="mLevel"><b>Level Up</b><span>Clear each area 10 at a time</span></button>
+    <button class="mode" id="mMiss"><b>Missed</b><span>${miss} question${miss===1?"":"s"} to fix</span></button>
+    <button class="mode" id="mFlag"><b>Flagged</b><span>${fl} saved for review</span></button>
+   </div>
+   <div id="timedPick"></div>
+   <button class="action nhacard" id="toNha"><span class="wnum num" style="width:46px">120</span><div class="grow"><p class="eyebrow">Full mock exam</p><h3>NHA CPT practice exam</h3><p class="muted small">Built like the real one: 100 scored + 20 unscored, 2 hours, scored 200–500${S.nha?" · in progress":""}</p></div>${chev}</button>
+   <details class="card"><summary><b>Class mock exams</b> <span class="muted small">· Days 1–${OPEN_THROUGH}, your slides’ answers</span></summary>
+    <p class="muted small" style="margin:8px 0">${pool} questions from your class. These follow your slides, so a few answers differ from the national exam.</p>
+    <div class="stack" style="gap:10px;padding:0">
+    ${[[25,"Quick set","30 min"],[50,"Half exam","1 hr"],[100,"Full length","2 hr"]].map(([n,l,t])=>`<button class="action" data-n="${n}"><span class="wnum num" style="width:46px">${n}</span><div class="grow"><h3>${l}</h3><p class="muted small">${Math.min(n,pool)} questions · ${t}</p></div>${chev}</button>`).join("")}
+    </div>
+    ${ex.length?`<p class="eyebrow" style="margin-top:12px">Past class mock exams</p>${ex.map(x=>`<div class="spread num small" style="padding:6px 0;border-top:1px solid var(--line)"><span>${fmtDate(new Date(x.t),{month:"short",day:"numeric"})} · ${x.n} q</span><span class="pill ${x.pct>=75?"ok":"bad"}">${x.pct}%</span></div>`).join("")}`:""}
+   </details>
+   <details class="card" id="diffs"><summary><b>When your sources disagree</b> <span class="muted small">· 22 spots</span></summary>${DIFFS_HTML}</details>`;
+  wireQotd();
+  $("#toStats").onclick=()=>go("exam","stats");
+  $("#mQuick").onclick=quick10;
+  $("#mTimed").onclick=()=>{$("#timedPick").innerHTML=`<section class="card"><p class="eyebrow">Timed quiz length</p><div class="chips">${[10,25,50].map(n=>`<button class="chip" data-tq="${n}">${n} questions · ${n} min</button>`).join("")}</div></section>`;$$("[data-tq]").forEach(b=>b.onclick=()=>timedQuiz(+b.dataset.tq));$("#timedPick").scrollIntoView({behavior:"smooth",block:"nearest"})};
+  $("#mBuild").onclick=()=>go("exam","build");
+  $("#mLevel").onclick=()=>go("exam","levels");
+  $("#mMiss").onclick=missedQuiz;$("#mFlag").onclick=flaggedQuiz;
+  $("#toNha").onclick=()=>go("exam","nhaIntro");
+  $$("[data-n]").forEach(b=>b.onclick=()=>startQuiz("exam",+b.dataset.n));
+}
+
 /* =========================================================
    NHA CPT PRACTICE EXAM (2025 test plan)
    ========================================================= */
 const NHA_PLAN={S:26,P:20,R:28,X:12,H:14}, NHA_PRETEST=20, NHA_SECS=7200;
 const NHA_LOCAL=/your (slides|handout|textbook|class|instructor|Day)|Per your|in your textbook|AUMT/i;
-const NHA_SKIP=new Set([18,84,111,112,677,680]); // class-only procedures or numbers
+const NHA_SKIP=new Set([18,84,111,112,677,680,475,476,492,658,795,819,820,826,1009,1029,1103]); // class-only procedures or numbers
 function nhaOk(i){const q=Q[i];return !!q&&q[0]>=0&&q[0]<=9&&!NHA_SKIP.has(i)&&!NHA_LOCAL.test(q[2])}
 const nhaText=t=>t.replace(/^On the national exam, (\w)/,(m,c)=>c.toUpperCase());
 function nhaScaled(p){return Math.round(p>=.7?390+(p-.7)/.3*110:200+p/.7*190)}
@@ -2679,22 +3650,6 @@ function renderNhaResult(){
 /* =========================================================
    MOCK EXAM
    ========================================================= */
-function renderExamHome(){
-  header("Mock exam");
-  const ex=S.history.filter(h=>h.kind==="exam").slice(-5).reverse(),pool=examPool().length,d=studyDay();
-  $("#app").innerHTML=`
-   <button class="action nhacard" id="toNha"><span class="wnum num" style="width:46px">120</span><div class="grow"><p class="eyebrow">National exam</p><h3>NHA CPT practice exam</h3><p class="muted small">Built like the real one: 100 scored + 20 unscored, 2 hours, scored 200–500${S.nha?" · in progress":""}</p></div>${chev}</button>
-   <section class="card"><p class="eyebrow">Quick practice</p><h2>Timed mock exams</h2>
-   <p class="muted small" style="margin-top:6px">The real NHA exam: 120 questions in 2 hours, passing at a scaled 390 of 500. Here you get the same pace (about 72 seconds a question) and no answers until the end.</p></section>
-   <p class="muted small">${pool} questions from what you’ve been assigned so far (Days 1–${OPEN_THROUGH} and your handout). The 100-question set works as a mock final.</p>
-   <div class="stack" style="gap:10px;padding:0">
-    ${[[25,"Quick set","30 min"],[50,"Half exam","1 hr"],[100,"Full length","2 hr"]].map(([n,l,t])=>`<button class="action" data-n="${n}"><span class="wnum num" style="width:46px">${n}</span><div class="grow"><h3>${l}</h3><p class="muted small">${Math.min(n,pool)} questions · ${t}</p></div>${chev}</button>`).join("")}
-   </div>
-   <details class="card" id="diffs"><summary><b>When your sources disagree</b> <span class="muted small">· ${22} spots</span></summary><p class="muted small" style="margin-top:8px">If a question names a source (“per your slides”, “per your textbook”), answer with that one. If it doesn’t, go with your slides; your instructor writes the exam from them. <b>For the NHA national exam, use the national standard</b> (CDC, CLSI, AHA, NHA) instead.</p><div class="tubetable"><div class="trow"><div class="grow"><b>Handwashing</b><p class="muted small">Slides: lather at least 15 seconds. CDC: 20 seconds.</p></div></div><div class="trow"><div class="grow"><b>Heart rate</b><p class="muted small">Slides: 60–80 beats/min. Most references: 60–100.</p></div></div><div class="trow"><div class="grow"><b>Adult CPR depth</b><p class="muted small">Slides: 1.5–2 in. American Heart Association: at least 2 in.</p></div></div><div class="trow"><div class="grow"><b>HbA1c</b><p class="muted small">Class handout and textbook: 4–6 weeks. NHA and national references: about 2–3 months.</p></div></div><div class="trow"><div class="grow"><b>Tube inversions</b><p class="muted small">Slides: 8–10 for every tube. Textbook appendix: light blue 3–4, serum 5–6.</p></div></div><div class="trow"><div class="grow"><b>Capillary sticks</b><p class="muted small">Slides: preferred under 1 year, heel up to 1 year. Textbook: under 2 years, heel under 6 months.</p></div></div><div class="trow"><div class="grow"><b>Fingerstick microtube</b><p class="muted small">Slides: invert 10 times. Textbook: lavender microtubes need at least 20 mixes.</p></div></div><div class="trow"><div class="grow"><b>Fasting glucose</b><p class="muted small">Day 3 slides: 70–110. POCT handout: 77–99.</p></div></div><div class="trow"><div class="grow"><b>Total cholesterol</b><p class="muted small">Day 3 slides: 140–200. POCT handout: under 200.</p></div></div><div class="trow"><div class="grow"><b>Newborn spots drying</b><p class="muted small">Slides: at least 4 hours. Textbook appendix: about 3 hours.</p></div></div><div class="trow"><div class="grow"><b>Iodine allergy (cultures)</b><p class="muted small">Slides: chlorhexidine. Textbook: 4 alcohol cleanings.</p></div></div><div class="trow"><div class="grow"><b>Semen transport</b><p class="muted small">Slides: warm, 36–38 °C, never refrigerate. Textbook: room temperature.</p></div></div><div class="trow"><div class="grow"><b>Urine culture tube</b><p class="muted small">Slides: room temperature up to 72 hours. Handout: gray C&S tube 48 hours.</p></div></div><div class="trow"><div class="grow"><b>Culture skin prep</b><p class="muted small">Slides: back and forth, 1 minute each. Textbook: concentric circles for alcohol/iodine.</p></div></div><div class="trow"><div class="grow"><b>Re-touching the site</b><p class="muted small">Slides: never re-palpate after cleaning. Textbook: depends on the facility.</p></div></div><div class="trow"><div class="grow"><b>Urine pH</b><p class="muted small">Slides: 5.5–8.0. Most references: 4.5–8.0.</p></div></div><div class="trow"><div class="grow"><b>Hemolysis</b><p class="muted small">Slides: a phlebotomist collection error. Textbook: sometimes the patient’s condition.</p></div></div><div class="trow"><div class="grow"><b>Fridge temperature</b><p class="muted small">2–8 °C is 35.6–46.4 °F (the slide’s °F numbers are a typo).</p></div></div><div class="trow"><div class="grow"><b>Serum separation</b><p class="muted small">Slides: within 2 hours after spinning. CLSI: within 2 hours of collection.</p></div></div><div class="trow"><div class="grow"><b>Coag testing</b><p class="muted small">Slides: within 1 hour (PT up to 24 h). CLSI allows PTT up to 4 hours.</p></div></div><div class="trow"><div class="grow"><b>Automated carrier</b><p class="muted small">Slides: a courier with a vehicle. Elsewhere it usually means a robotic track system.</p></div></div><div class="trow"><div class="grow"><b>Arterial sticks</b><p class="muted small">CPT I phlebotomists don’t do them; in California a CPT II can.</p></div></div></div></details>
-   ${ex.length?`<section class="card"><p class="eyebrow">Past mock exams</p>${ex.map(x=>`<div class="spread num" style="padding:6px 0;border-top:1px solid var(--line)"><span>${fmtDate(new Date(x.t),{month:"short",day:"numeric"})} · ${x.n} q</span><span class="pill ${x.pct>=75?"ok":"bad"}">${x.pct}%</span></div>`).join("")}</section>`:""}`;
-  $$("[data-n]").forEach(b=>b.onclick=()=>startQuiz("exam",+b.dataset.n));
-  $("#toNha").onclick=()=>go("exam","nhaIntro");
-}
 
 /* =========================================================
    LISTEN

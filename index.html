@@ -3724,7 +3724,7 @@ function renderExamHome(){
    </div>
    <div id="timedPick"></div>
    <button class="action nhacard" id="toNha"><span class="wnum num" style="width:46px">120</span><div class="grow"><p class="eyebrow">Full mock exam</p><h3>NHA CPT practice exam</h3><p class="muted small">Built like the real one: 100 scored + 20 unscored, 2 hours, scored 200–500${S.nha?" · in progress":""}</p></div>${chev}</button>
-   <details class="card"><summary><b>Class review (school materials)</b> <span class="pill warn">Not included in Prep</span><span class="muted small" style="display:block;margin-top:4px">Days 1–${OPEN_THROUGH} class quizzes. None of these questions are in the study modes, the question bank or the NHA practice exam above.</span></summary>
+   <details class="card"><summary><b>Class review (school materials) · Not included in Prep</b><span class="muted small" style="display:block;margin-top:4px">Days 1–${OPEN_THROUGH} class quizzes. None of these questions are in the study modes, the question bank or the NHA practice exam above.</span></summary>
     <p class="muted small" style="margin:8px 0">${pool} questions from your class. These come from your class slides and textbook, for reviewing the course. For the NHA exam, use the study modes above.</p>
     <div class="stack" style="gap:10px;padding:0">
     ${[[25,"Quick set","30 min"],[50,"Half exam","1 hr"],[100,"Full length","2 hr"]].map(([n,l,t])=>`<button class="action" data-n="${n}"><span class="wnum num" style="width:46px">${n}</span><div class="grow"><h3>${l}</h3><p class="muted small">${Math.min(n,pool)} questions · ${t}</p></div>${chev}</button>`).join("")}

@@ -5013,6 +5013,7 @@ function wireQotd(){
 }
 /* Modes */
 function quick10(){const pick=()=>varied(bankPool(),10);startQuiz("bank",pick(),10,{title:"Quick 10",regen:pick})}
+function area10(d){const pick=()=>varied(bankOf(d),10);startQuiz("bank",pick(),10,{title:DOMAINS[d],regen:pick})}
 function timedQuiz(n){const pick=()=>varied(bankPool(),n);startQuiz("timed",pick(),n,{title:"Timed quiz",instant:false,limit:60,regen:pick})}
 function missedQuiz(){const pick=()=>varied(bankMissed(),25);const ids=pick();if(!ids.length){toast("No missed questions right now");return}startQuiz("bank",ids,25,{title:"Missed questions",regen:pick})}
 function flaggedQuiz(){const pick=()=>varied(flaggedIds(),50);const ids=pick();if(!ids.length){toast("Flag questions during any quiz to study them here");return}startQuiz("bank",ids,50,{title:"Flagged questions",regen:pick})}
@@ -5034,7 +5035,7 @@ function renderBuild(){
   const chip=(name,val,on,label)=>`<button class="chip ${on?"on":""}" data-b="${name}" data-v="${val}" aria-pressed="${on}">${label}</button>`;
   const pool=buildPool(B);
   $("#app").innerHTML=`
-   <section class="card"><p class="eyebrow">Content areas</p><div class="chips">${Object.keys(PREP_W).map(d=>chip("d",d,B.d.includes(d),esc(DOMAINS[d]))).join("")}</div></section>
+   <section class="card"><p class="eyebrow">Content areas</p><div class="chips">${chip("d","all",B.d.length===5,"All areas")}${Object.keys(PREP_W).map(d=>chip("d",d,B.d.length<5&&B.d.includes(d),esc(DOMAINS[d]))).join("")}</div></section>
    <section class="card"><p class="eyebrow">Questions from</p><div class="chips">${[["all","All"],["new","Unanswered"],["missed","Missed"],["flag","Flagged"]].map(([v,l])=>chip("src",v,B.src===v,l)).join("")}</div></section>
    <section class="card"><p class="eyebrow">How many</p><div class="chips">${[10,25,50,100].map(n=>chip("n",n,B.n===n,n)).join("")}</div></section>
    <section class="card"><p class="eyebrow">Show answers</p><div class="chips">${chip("fb","now",B.fb==="now","After each question")}${chip("fb","end",B.fb==="end","At the end")}</div>
@@ -5042,7 +5043,9 @@ function renderBuild(){
    <button class="btn primary block" id="bGo" ${pool.length?"":"disabled"}>Start · ${Math.min(B.n,pool.length)} question${Math.min(B.n,pool.length)===1?"":"s"}</button>
    <p class="muted small" style="text-align:center">${pool.length} available with these settings</p>`;
   $$("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b,v=b.dataset.v;
-    if(k==="d"){B.d=B.d.includes(v)?B.d.filter(x=>x!==v):B.d.concat(v);if(!B.d.length)B.d=[v]}
+    if(k==="d"){const all=Object.keys(PREP_W);
+      if(v==="all")B.d=all;else if(B.d.length===all.length)B.d=[v]; // from "All areas", a tap picks just that one
+      else B.d=B.d.includes(v)?B.d.filter(x=>x!==v):B.d.concat(v);if(!B.d.length)B.d=[v]}
     else B[k]=(k==="n"||k==="timer")?+v:v;save();render()});
   $("#bGo").onclick=()=>{const pick=()=>varied(buildPool(B),B.n);
     startQuiz("build",pick(),B.n,{title:"Custom quiz",instant:B.fb==="now",limit:B.timer||0,regen:pick})};
@@ -5097,6 +5100,8 @@ function renderExamHome(){
    <button class="action readybar" id="toStats"><div class="grow"><p class="eyebrow">National question bank · ${st.total} questions</p><h3>${st.answered} answered · ${st.pct!=null?st.pct+"% correct":"start anywhere"}</h3>
     <div class="bar" style="margin-top:8px"><i style="width:${(st.answered/st.total*100).toFixed(1)}%"></i></div>
     <p class="muted small" style="margin-top:6px">${st.pred!=null?"Predicted score "+st.pred+" · tap for stats":"Tap for your stats"}</p></div>${chev}</button>
+   <section class="card" id="byArea"><p class="eyebrow">Practice one area</p><p class="muted small" style="margin:4px 0 10px">Tap an area to get 10 questions from it.</p>
+    <div class="stack" style="gap:8px;padding:0">${Object.keys(PREP_W).map(d=>{const o=st.dom[d];return `<button class="action" data-area="${d}" style="padding:12px 14px"><div class="grow"><h3>${esc(DOMAINS[d])}</h3><p class="muted small">${o.tries?Math.round(o.right/o.tries*100)+"% correct · ":""}${o.seen} of ${o.n} answered</p></div>${chev}</button>`}).join("")}</div></section>
    ${qotdHTML()}
    <p class="eyebrow" style="margin:4px 2px 0">Study modes</p>
    <div class="modes">
@@ -5119,6 +5124,7 @@ function renderExamHome(){
    <details class="card" id="diffs"><summary><b>When your sources disagree</b> <span class="muted small">· 22 spots</span></summary>${DIFFS_HTML}</details>`;
   wireQotd();
   $("#toStats").onclick=()=>go("exam","stats");
+  $$("[data-area]").forEach(b=>b.onclick=()=>area10(b.dataset.area));
   $("#mQuick").onclick=quick10;
   $("#mTimed").onclick=()=>{$("#timedPick").innerHTML=`<section class="card"><p class="eyebrow">Timed quiz length</p><div class="chips">${[10,25,50].map(n=>`<button class="chip" data-tq="${n}">${n} questions · ${n} min</button>`).join("")}</div></section>`;$$("[data-tq]").forEach(b=>b.onclick=()=>timedQuiz(+b.dataset.tq));$("#timedPick").scrollIntoView({behavior:"smooth",block:"nearest"})};
   $("#mBuild").onclick=()=>go("exam","build");
